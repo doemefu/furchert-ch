@@ -582,7 +582,7 @@
       "title": "Services",
       "kicker": "Service-Zustand",
       "adminOnly": "Nur Admin",
-      "subtitle": "CPU und Arbeitsspeicher pro Workload (höchster Container, Anteil an dessen Limit), tägliche Verfügbarkeit und Container-Neustarts der Namespaces apps und homeassistant. Daten aus Prometheus, bei jedem Seitenaufruf frisch geladen; die Historie ist auf dessen 14-tägige Aufbewahrung begrenzt.",
+      "subtitle": "CPU und Arbeitsspeicher pro Workload (höchster Container, Anteil an dessen Limit), tägliche Verfügbarkeit und Container-Neustarts des Namespaces apps. Daten aus Prometheus, bei jedem Seitenaufruf frisch geladen; die Historie ist auf dessen 14-tägige Aufbewahrung begrenzt.",
       "meta": "Tage in Zürcher Zeit · geladen {time}",
       "unavailable": "Prometheus nicht erreichbar — keine Daten angezeigt.",
       "partial": "Einige Daten konnten nicht geladen werden: {groups}. Betroffene Werte zeigen —.",

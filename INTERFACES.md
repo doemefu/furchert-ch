@@ -218,8 +218,8 @@ anyone else). `getServiceHealth()` runs five queries in parallel
 (`POST /api/v1/query`, 2.5 s) and availability and restarts as range queries
 (`POST /api/v1/query_range`, 5 s) — the first use of `query_range` here,
 via `queryRange()` in `src/lib/metrics/prometheus.ts`. Scope:
-`src/data/service-health.ts` — namespaces `apps` and `homeassistant`
-(`NSM` below = `namespace=~"apps|homeassistant"`), minus the exact-match
+`src/data/service-health.ts` — namespace `apps`
+(`NSM` below = `namespace=~"apps"`), minus the exact-match
 exclude list (`apps/mosquitto-exporter`), applied in TypeScript. The queries
 as built in `src/lib/metrics/services.ts` (`${NSM}` expanded, `POD_RE` =
 `^(.+?)(?:-[a-z0-9]{8,10}-[a-z0-9]{5}|-[0-9]+)$`, which maps a pod name to its

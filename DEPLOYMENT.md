@@ -494,7 +494,7 @@ If any of the three is missing headers, see Troubleshooting below.
   `[metrics] Prometheus unavailable: <reason>` and
   `[metrics] Prometheus queries failed: <group> (<Name>: <message>|empty result), …`
   (terse, URLs redacted, no PromQL). Rows missing entirely: the workload is
-  outside `apps`/`homeassistant` or on the exclude list in
+  outside `apps` or on the exclude list in
   `src/data/service-health.ts`.
 - **"Build and Push" run hangs** — historical (QEMU removed by #48). Root-caused
   2026-09-04 (issue #41): the confirmed multi-hour hangs (run 33155146183,
