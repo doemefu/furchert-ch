@@ -4,6 +4,12 @@ All notable changes per milestone. Newest first.
 
 ## [Unreleased]
 
+### Changed
+
+- **Service health no longer tracks the `homeassistant` namespace**: the in-cluster
+  Home Assistant was removed on 2026-12-12, so `SERVICE_HEALTH_NAMESPACES` in
+  `src/data/service-health.ts` is now `apps` only (subtitle text updated in de/en).
+
 ### Fixed
 
 - **JSON-LD dates are ISO 8601 date-times** (Search Console warning «Ungültiger

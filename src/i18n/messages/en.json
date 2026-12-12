@@ -582,7 +582,7 @@
       "title": "Services",
       "kicker": "Service health",
       "adminOnly": "Admin only",
-      "subtitle": "CPU and memory per workload (highest container, share of its limit), daily availability and container restarts for the apps and homeassistant namespaces. Data from Prometheus, loaded fresh on every page view; history is limited to its 14-day retention.",
+      "subtitle": "CPU and memory per workload (highest container, share of its limit), daily availability and container restarts for the apps namespace. Data from Prometheus, loaded fresh on every page view; history is limited to its 14-day retention.",
       "meta": "Days in Europe/Zurich time · loaded {time}",
       "unavailable": "Prometheus unavailable — no data shown.",
       "partial": "Some data could not be loaded: {groups}. Affected values show —.",
