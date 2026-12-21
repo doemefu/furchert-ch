@@ -128,10 +128,8 @@ export async function DashboardShell({ locale, userName }: { locale: Locale; use
             </div>
             {/* SSR initial paint is the Zurich-pinned `dateTime` string;
                 the client island re-renders with the browser's local TZ
-                after hydration. `key={locale}` forces a remount on
-                DE↔EN switch so the strip picks up the new SSR value
-                instead of holding the previous locale's text. */}
-            <DateTimeStrip key={locale} initial={dateTime} initialEpoch={now.getTime()} locale={locale} />
+                after hydration. */}
+            <DateTimeStrip initial={dateTime} initialEpoch={now.getTime()} locale={locale} />
           </div>
           <div style={{ display: 'flex', gap: '.75rem', alignItems: 'center' }}>
             {/* Signed-in user. Name is data — no i18n key. The translated
