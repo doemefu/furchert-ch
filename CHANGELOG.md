@@ -4,6 +4,11 @@ All notable changes per milestone. Newest first.
 
 ## [Unreleased]
 
+### Removed
+
+- **«Latin & Cuban Music»** from the interests on `/about` (DE and EN, #231); the
+  page's sitemap date moves to 2026-12-21.
+
 ### Changed
 
 - **Service health no longer tracks the `homeassistant` namespace**: the in-cluster

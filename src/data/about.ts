@@ -78,7 +78,6 @@ export const INTERESTS: string[] = [
   'Infrastructure as Code',
   'Industry 4.0',
   'Rowing',
-  'Latin & Cuban Music',
   'Homelab',
   'Firefighting',
   'J+S Coaching',
