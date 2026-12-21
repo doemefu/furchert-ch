@@ -31,8 +31,8 @@ updates:
         update-types: ["minor", "patch"]
 
   # Node base image in the Dockerfile (tag + digest, all three stages in one PR).
-  # When the node tag moves, bump `node-version` in ci.yml and build.yml in the
-  # same PR. Majors stay a deliberate manual change (Node 22 runtime).
+  # When the node tag moves, bump `node-version` in ci.yml and build.yml and
+  # .nvmrc in the same PR. Majors stay a deliberate manual change (Node 22 runtime).
   - package-ecosystem: "docker"
     directory: "/"
     schedule:

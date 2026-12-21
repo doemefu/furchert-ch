@@ -328,7 +328,7 @@ The image is built by CI and rolled out by Flux; there is no manual `kubectl app
    both `linux/amd64` and `linux/arm64` (#48).
    The node base image is `node:<tag>@sha256:<digest>` from Docker Hub (tag and
    digest bumped by Dependabot's `docker` ecosystem; bump `node-version` in
-   `ci.yml`/`build.yml` with it). The build job's BuildKit builder pulls
+   `ci.yml`/`build.yml` and `.nvmrc` with it). The build job's BuildKit builder pulls
    docker.io content through Google's Docker Hub mirror `mirror.gcr.io` and
    falls back to docker.io (`buildkitd-config-inline` in `build.yml`; #118) —
    anonymous ECR Public and Docker Hub pulls from shared runners hit `429`.
