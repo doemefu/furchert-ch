@@ -14,7 +14,7 @@ import { AuthOverview } from './AuthOverview';
 const ISSUER = 'https://auth.example.test';
 
 describe('AuthOverview', () => {
-  it('links only to the public discovery document on the issuer host', async () => {
+  it('has the public discovery document as its only external link', async () => {
     const out = renderToStaticMarkup(
       await AuthOverview({
         issuer: ISSUER,
@@ -24,7 +24,7 @@ describe('AuthOverview', () => {
         jwks: { ok: true, data: [] },
       }),
     );
-    const issuerLinks = [...out.matchAll(/href="([^"]*)"/g)].map((m) => m[1]).filter((href) => href.startsWith(ISSUER));
-    expect(issuerLinks).toEqual([`${ISSUER}/.well-known/openid-configuration`]);
+    const externalLinks = [...out.matchAll(/href="([^"]*)"/g)].map((m) => m[1]).filter((href) => !href.startsWith('/'));
+    expect(externalLinks).toEqual([`${ISSUER}/.well-known/openid-configuration`]);
   });
 });
