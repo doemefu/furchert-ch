@@ -14,6 +14,10 @@ All notable changes per milestone. Newest first.
 - **Service health no longer tracks the `homeassistant` namespace**: the in-cluster
   Home Assistant was removed on 2026-12-12, so `SERVICE_HEALTH_NAMESPACES` in
   `src/data/service-health.ts` is now `apps` only (subtitle text updated in de/en).
+- **`DateTimeStrip` reads the browser time zone with `useSyncExternalStore`** (#66)
+  instead of an effect that sets state; the `react-hooks/set-state-in-effect`
+  exemption and the `key={locale}` remount are gone. Same output: Zurich time in
+  the server HTML, the browser's zone after hydration.
 
 ### Fixed
 
