@@ -22,6 +22,10 @@ All notable changes per milestone. Newest first.
   converts the date-only page dates to `YYYY-MM-DDT00:00:00+01:00` / `+02:00`
   (Europe/Zurich, via `toIsoDateTime`) at serialization time. `PAGE_LAST_MODIFIED`
   and the sitemap `lastmod` stay date-only.
+- **`/dashboard/auth` no longer links to a 404** (#127): the Swagger link is gone,
+  because auth-service's Swagger UI, OpenAPI documents and admin API are not served
+  on the public host since doemefu/homelab#306. They stay reachable through a
+  port-forward to `svc/auth-service`.
 
 ### Changed
 

@@ -118,9 +118,6 @@ export async function AuthOverview({
           <a href={`${issuer}/.well-known/openid-configuration`} target="_blank" rel="noopener noreferrer" style={bannerLink}>
             {t('overview.discovery')} <Icon name="ext" size={10} />
           </a>
-          <a href={`${issuer}/swagger-ui.html`} target="_blank" rel="noopener noreferrer" style={bannerLink}>
-            {t('overview.swagger')} <Icon name="ext" size={10} />
-          </a>
         </div>
       </div>
 

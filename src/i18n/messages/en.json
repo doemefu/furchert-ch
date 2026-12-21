@@ -885,7 +885,6 @@
         "service": "Spring Authorization Server",
         "issuer": "issuer · {issuer} · port 8080 · K3s/apps",
         "discovery": "discovery",
-        "swagger": "swagger",
         "usersActive": "Users · active",
         "usersActiveSub": "{admins} admins",
         "usersFirstPage": "{admins} admins · first {count} only",
