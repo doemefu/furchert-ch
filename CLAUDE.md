@@ -74,7 +74,7 @@ Spec: `../business/06-website/design-system/vorschlag-20261119.md` (local-only, 
 | Mail | nodemailer (contact form → iCloud SMTP) | 10.1.2 |
 | Styling | Redesign tokens («Formular», `--surface-*`, `--text-*`, `--accent`, `--radius`, ...) next to the legacy ETHON tokens in `src/styles/globals.css` (no UI kit) | — |
 | Fonts | Archivo, variable with `wdth` axis (`next/font/google`, `--font-archivo`); DM Mono only in the dashboard (`src/lib/dashboardFont.ts`) | — |
-| Deploy | Docker (standalone) → k3s `apps` ns → Flux CD → Cloudflare Tunnel | base image `node:22.23.4-alpine`, digest-pinned in the `Dockerfile` (Dependabot `docker`); CI pulls it via `mirror.gcr.io` (#118) |
+| Deploy | Docker (standalone) → k3s `apps` ns → Flux CD → Cloudflare Tunnel | base image `node:22.24.0-alpine`, digest-pinned in the `Dockerfile` (Dependabot `docker`); CI pulls it via `mirror.gcr.io` (#118) |
 
 Exact versions are pinned in `package.json` and the `Dockerfile` base image. Note: `@types/node` is pinned to 26.6.5 while the runtime is Node 22 — a known, harmless mismatch.
 
