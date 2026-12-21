@@ -14,7 +14,7 @@ export const SITE_LAUNCH_DATE = '2026-06-25';
 
 export const PAGE_LAST_MODIFIED = {
   '/': '2026-11-19',
-  '/about': '2026-11-19',
+  '/about': '2026-12-21',
   '/it': '2026-11-19',
   // Construction-first offer, Gate-0 prices, example tiles (#145).
   '/automation': '2026-11-19',
