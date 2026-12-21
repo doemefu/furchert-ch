@@ -20,6 +20,9 @@ All notable changes per milestone. Newest first.
 
 ### Changed
 
+- **`/dashboard/network` code split into one file per section** (#76): `NetworkShell.tsx`
+  keeps the data fetching and the layout, the shared parts live in `shared.tsx`. No
+  change to the rendered HTML or the API calls.
 - **Redesign cleanup, last PR (PR 11c/11, no copy change):** DM Mono is gone
   from the public pages. It loads only in the dashboard
   (`src/lib/dashboardFont.ts`, applied on the `.ethon` layout wrapper and on the
