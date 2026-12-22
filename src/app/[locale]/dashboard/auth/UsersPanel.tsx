@@ -9,6 +9,7 @@
 // prototype's DISABLED does not exist).
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { dmMono } from '@/lib/dashboardFont';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { IDLE, type ActionState } from '@/lib/authadmin/forms';
@@ -289,8 +290,10 @@ function UserDrawer({
 
   // Portalled to <body>: the page's layout wrappers form a stacking context
   // below the fixed site header, which would otherwise cover the drawer top.
+  // `.ethon` again: outside the dashboard layout wrapper the drawer would lose the ETHON look.
   return createPortal(
     <div
+      className={`ethon ${dmMono.variable}`}
       onClick={onClose}
       style={{ position: 'fixed', inset: 0, background: 'rgba(8,24,61,.35)', zIndex: 300, display: 'flex', justifyContent: 'flex-end' }}
     >
@@ -384,7 +387,7 @@ function UserDrawer({
           {isNew && (
             <label>
               <MonoLabel mb=".3rem">{t('password')}</MonoLabel>
-              <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" style={fieldStyle} {...inputAria(saveState, 'password')} />
+              <input name="password" type="password" required minLength={15} maxLength={72} autoComplete="new-password" style={fieldStyle} {...inputAria(saveState, 'password')} />
               <p style={hintStyle}>{t('passwordHint')}</p>
               <FieldError state={saveState} field="password" />
             </label>
@@ -405,7 +408,7 @@ function UserDrawer({
                     name="newPassword"
                     type="password"
                     required
-                    minLength={8}
+                    minLength={15}
                     maxLength={72}
                     placeholder={t('newPassword')}
                     aria-label={t('newPassword')}

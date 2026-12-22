@@ -1,38 +1,59 @@
 {
+  "common": {
+    "newTab": "(öffnet in neuem Tab)"
+  },
   "nav": {
     "about": "Über mich",
     "it": "IT",
     "rowing": "Rudern",
-    "projects": "Projekte",
+    "projects": "Software-Projekte",
     "automation": "KI für KMU",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "menu": "Menü",
+    "close": "Schliessen",
+    "navLabel": "Hauptmenü",
+    "groupBusiness": "Für Betriebe",
+    "groupAbout": "Über mich",
+    "switchLang": "English",
+    "desc": {
+      "automation": "Rapport einsprechen statt tippen, Offerte aus der Anfrage",
+      "contact": "30 Minuten Live-Demo, kostenlos, bei Ihnen oder per Video",
+      "about": "Software Engineer. Vereinspräsident. Feuerwehrmann",
+      "it": "COBOL bei der UBS, Praktikum IT-Audit bei KPMG, Studium an der UZH",
+      "rowing": "Präsident des Ruderclubs Rapperswil-Jona",
+      "projects": "Eigener Login-Dienst, IoT-Plattform, KI-Assistent für den Ruderclub"
+    }
   },
   "hero": {
-    "label": "Software Engineer · KI für KMU · Zürcher\u00a0Oberland",
-    "title1": "Erst wenn Ihre Leute es nutzen,",
-    "title2": " ist es fertig.",
-    "sub": "Dominic Furchert aus dem Zürcher Oberland. Ich zeige Ihnen an Ihrem eigenen Alltag, wo KI Zeit spart, richte einen Ablauf so ein, dass er funktioniert, und messe nach 6 Wochen, ob er genutzt wird.",
-    "cta1": "Werdegang und Projekte",
+    "head": {
+      "whoLabel": "Wer",
+      "who": "Dominic Furchert",
+      "whoRole": "Software Engineer",
+      "whatLabel": "Was",
+      "what": "KI für KMU",
+      "whereLabel": "Wo",
+      "where": "Zürcher\u00a0Oberland",
+      "replyLabel": "Antwort",
+      "reply": "spätestens am nächsten Arbeitstag"
+    },
+    "title1": "KI im Betrieb ist erst fertig,",
+    "title2": " wenn Ihre Leute sie nutzen.",
+    "sub": "Ich helfe KMU, mit KI Büroarbeit zu sparen, etwa bei Offerten, Rapporten und Mails.",
+    "cta1": "Über mich",
     "cta2": "KI für Ihren Betrieb",
     "seeProjects": "Projekte ansehen"
   },
   "teasers": {
-    "it": { "title": "IT & Tech", "text": "COBOL bei der UBS, IT-Audit bei KPMG, Embedded bei AMZ Racing, Studium an der UZH." },
-    "rowing": { "title": "Rudern", "text": "Präsident des Ruderclubs Rapperswil-Jona. Chef Sicherheit im OK der Nationalen Regatta Schmerikon." },
-    "projects": { "title": "Projekte", "text": "Eigener Login-Dienst, IoT-Plattform vom ESP32 bis zum Dashboard, KI-Assistent für den Ruderclub. Alles auf dem eigenen k3s-Cluster." },
-    "automation": { "title": "KI für KMU", "text": "Rapport einsprechen statt tippen, Offerte aus der Anfrage: ein Ablauf aus Ihrem Alltag, eingerichtet und nach 6 Wochen gemessen." },
-    "more": "Mehr →"
-  },
-  "about": {
-    "label": "Über mich",
-    "exp": "Erfahrung",
-    "eng": "Engagement & Rollen"
+    "it": { "title": "IT & Tech", "text": "COBOL bei der UBS, Praktikum IT-Audit bei KPMG, Embedded bei AMZ Racing, Studium an der UZH.", "go": "Mehr zu IT" },
+    "rowing": { "title": "Rudern", "text": "Präsident des Ruderclubs Rapperswil-Jona. Chef Sicherheit im OK der Nationalen Regatta Schmerikon.", "go": "Mehr zum Rudern" },
+    "projects": { "title": "Software-Projekte", "text": "Eigener Login-Dienst, IoT-Plattform vom ESP32 bis zum Dashboard, KI-Assistent für den Ruderclub. Alles auf dem eigenen k3s-Cluster.", "go": "Zu den Projekten" },
+    "automation": { "title": "KI für KMU", "text": "Rapport einsprechen statt tippen, Offerte aus der Anfrage: ein Ablauf aus Ihrem Alltag, eingerichtet und nach 6 Wochen gemessen.", "go": "Beispiele und Ablauf" }
   },
   "cta": {
     "together": "Ein Betrieb oder ein Projekt?",
     "togsub": "Betriebe: 30 Minuten Live-Demo, kostenlos, bei Ihnen oder per Video. Für Engineering-Stellen und Tech-Projekte von Infrastruktur bis Full-Stack: Schreiben Sie mir.",
     "primary": "Live zeigen lassen",
-    "examples": "Zuerst die Beispiele ansehen →"
+    "email": "E-Mail schreiben"
   },
   "contact": {
     "label": "Kontakt",
@@ -74,7 +95,7 @@
     "sentSub": "Ich melde mich spätestens am nächsten Arbeitstag, per E-Mail oder per Telefon, wenn Sie einen Rückruf gewünscht haben.",
     "sentSubDemo": "Ich melde mich spätestens am nächsten Arbeitstag mit zwei Terminvorschlägen für die Live-Demo, per E-Mail oder per Telefon, wenn Sie einen Rückruf gewünscht haben. Vorbereiten müssen Sie nichts.",
     "sentPhone": "Ich rufe Sie unter {phone} an.",
-    "sentBack": "Zurück zu den Beispielen →",
+    "sentBack": "Zurück zu den Beispielen",
     "errorInvalid": "Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an. Für einen Rückruf genügt die Telefonnummer.",
     "errorPhone": "Bitte geben Sie eine gültige Telefonnummer an.",
     "errorServer": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal oder schreiben Sie direkt an {email}.",
@@ -82,20 +103,13 @@
   },
   "pages": {
     "home": {
-      "areas": "Bereiche",
       "areasTitle": "Woran ich arbeite",
-      "sheetTag": "Beispiel mit erfundenen Namen",
-      "sheetTitle": "Ein Ablauf: Anfrage wird Offertentwurf",
-      "sheetAlt": "Beispiel einer Offerte, die aus einer Kundenanfrage entworfen wurde",
-      "status": {
-        "checking": "Status wird geprüft",
-        "allUp": "Alle {total} öffentlichen Dienste laufen",
-        "someDown": "{down} von {total} Diensten gerade gestört",
-        "partial": "{up} von {total} Diensten in Betrieb, Rest unbekannt",
-        "unknown": "Status gerade nicht verfügbar",
-        "facts": "Homelab · {nodes} Rechner im Cluster",
-        "link": "Live-Status ansehen"
-      },
+      "sheetTag": "Beispiel aus einer Baufirma, Namen erfunden",
+      "sheetTitle": "KI macht aus der Kundenanfrage einen Offertentwurf",
+      "sheetAlt": "Beispiel: KI entwirft für eine Baufirma eine Offerte aus einer Kundenanfrage",
+      "sheetRowMail": "Eingang, Mail",
+      "sheetPosNo": "Pos.",
+      "sheetPrices": "Preise: {note}",
       "metaTitle": "Dominic Furchert | Software Engineer · KI für KMU",
       "metaDescription": "Dominic Furchert, Software Engineer im Zürcher Oberland, richtet in KMU einen KI-Ablauf ein und misst, ob er genutzt wird. Dazu Projekte, Homelab, Rudern."
     },
@@ -111,9 +125,9 @@
     "it": {
       "headerLabel": "IT & Tech",
       "headerTitle": "Vom Mainframe zur Microservice-Architektur.",
-      "headerSub": "Professionelle Erfahrung in Grossbanken, Beratung, Formula Student und eigenem Studium.",
+      "headerSub": "Lehre bei der UBS, Praktikum im IT-Audit bei KPMG, Formula Student bei AMZ Racing, Studium an der UZH.",
       "metaTitle": "IT-Erfahrung: UBS, KPMG, AMZ Racing, UZH | Dominic Furchert",
-      "metaDescription": "Erfahrung und Tech-Stack von Dominic Furchert: COBOL-Batch-Systeme bei der UBS, IT-Audits bei KPMG, Embedded Systems bei AMZ Racing, Studium an der UZH.",
+      "metaDescription": "Erfahrung und Tech-Stack von Dominic Furchert: COBOL-Batch-Systeme bei der UBS, IT-Audit-Praktikum bei KPMG, Embedded bei AMZ Racing, Studium an der UZH.",
       "techStack": "Tech Stack"
     },
     "rowing": {
@@ -121,8 +135,7 @@
       "headerTitle": "200 Mitglieder. Eine nationale Regatta. Ein CHF-5M-Projekt.",
       "headerSub": "Ehrenamtlich und mindestens so lehrreich wie jedes Informatik-Modul.",
       "metaTitle": "Präsident Ruderclub Rapperswil-Jona | Dominic Furchert",
-      "metaDescription": "Dominic Furchert präsidiert den Ruderclub Rapperswil-Jona (rund 200 Mitglieder) und ist Chef Sicherheit der Regatta Schmerikon mit rund 1'500 Athleten.",
-      "photoCaption": "Foto · Regatta Schmerikon"
+      "metaDescription": "Dominic Furchert präsidiert den Ruderclub Rapperswil-Jona (rund 200 Mitglieder) und ist Chef Sicherheit der Regatta Schmerikon mit rund 1'500 Athleten."
     },
     "projects": {
       "headerLabel": "Projekte",
@@ -131,20 +144,18 @@
       "metaTitle": "Projekte: IoT, Homelab und KI | Dominic Furchert",
       "metaDescription": "Projekte von Dominic Furchert: IoT-Plattform mit ESP32 und MQTT, k3s-Homelab mit Ansible, KI-Assistent für den Ruderclub, eigener Login-Dienst.",
       "techStack": "Tech Stack",
-      "details": "Details →",
+      "details": "Details",
       "allRepos": "Alle Repos auf GitHub",
       "crumbBack": "Projekte",
-      "backAll": "← Alle Projekte"
+      "backAll": "Alle Projekte"
     },
     "lab": {
       "metaTitle": "Homelab: k3s-Cluster mit Live-Status",
       "metaDescription": "Dominic Furcherts privates Homelab: k3s-Cluster aus Raspberry Pis und MacBook Airs, eigener Login-Dienst, IoT und KI. Mit Live-Status der Dienste.",
-      "showcaseLabel": "Was läuft",
       "showcaseHeading": "Was läuft im Homelab?",
       "showcaseLead": "Ein k3s-Cluster aus vier Rechnern mit eigenem Login-Dienst, IoT-Plattform, Netzwerk-Monitoring und KI-Diensten, als Code verwaltet und auf GitHub dokumentiert.",
       "showcaseUpdated": "Stand der Beschreibung",
       "reposLabel": "Code auf GitHub",
-      "statusLabel": "Live-Status",
       "statusHeading": "Läuft das Homelab gerade?",
       "statusLead": "Die Anzeige wird etwa jede Minute aus den Cluster-Metriken aktualisiert. Sie zeigt für jeden öffentlichen Dienst, ob er gerade läuft und welchen Anteil der Zeit er in den letzten {days} Tagen bereit war.",
       "statusNote": "Gemessen wird im Cluster (mindestens ein Pod ist bereit), nicht von aussen. Neustarts und Updates zählen als Ausfall; ist ein Dienst bewusst abgeschaltet, zählt diese Zeit nicht. Das Homelab ist privat und läuft ohne Garantie.",
@@ -175,7 +186,7 @@
       "heroTileCtaSimilar": "So etwas live sehen",
       "heroCta": "Live zeigen lassen",
       "heroCtaMicro": "30 Min. · kostenlos · bei Ihnen oder per Video",
-      "heroCallback": "Lieber telefonieren? Rückruf anfordern →",
+      "heroCallback": "Lieber telefonieren? Rückruf anfordern",
       "areaServed": "Zürcher Oberland",
       "workLabel": "So arbeite ich",
       "workHeading": "Sie kennen Ihren Betrieb. Ich kenne die Werkzeuge.",
@@ -205,14 +216,14 @@
       "privacyRight3": "Vor dem Start erhalten Sie ein Datenblatt: welches Werkzeug welche Daten wo verarbeitet, mit allen Ausnahmen.",
       "privacyFootnote": "Copilot verarbeitet Anfragen laut Microsoft in der EU-Datengrenze, zu der die Schweiz gehört, und nutzt sie nicht zum Training. Ausnahmen: Suchanfragen an Bing bei eingeschalteter Websuche, Modelle von Anthropic, falls sie freigeschaltet sind (in EU und EFTA standardmässig aus), und das Ausweichen bei Spitzenlast, bei dem Anfragen auch in den USA, Kanada oder Australien verarbeitet werden können (bei Konten, die ab dem 25. März 2026 eröffnet wurden, standardmässig eingeschaltet und abschaltbar). Eine Verarbeitung nur in der Schweiz sichert Microsoft nicht zu. Rechtsberatung biete ich nicht an.",
       "aboutMiniRole": "KI-Werkzeuge für KMU · Zürcher Oberland",
-      "aboutMiniText": "Ich arbeite im Zürcher Oberland. Bei der UBS habe ich die Lehre als Applikationsentwickler EFZ gemacht, bei KPMG ein Praktikum im IT-Audit. Heute studiere ich Informatik an der Universität Zürich. Als Präsident führe ich einen Ruderclub mit rund 200 Mitgliedern; dazu gehören ein Infrastrukturprojekt im Millionenbereich und eine nationale Regatta. KI nutze ich selbst: Ein Assistent darf bei mir Mails und Kalender lesen, die Anbindung habe ich gebaut. Für den Ruderclub habe ich einen zweiten gebaut. Ich komme zu Ihnen in den Betrieb und auf die Baustelle.",
+      "aboutMiniText": "Ich arbeite im Zürcher Oberland. Bei der UBS habe ich die Lehre als Applikationsentwickler EFZ gemacht, bei KPMG ein Praktikum im IT-Audit. Heute studiere ich Software Systems an der Universität Zürich. Als Präsident führe ich einen Ruderclub mit rund 200 Mitgliedern; dazu gehören ein Infrastrukturprojekt mit einem Kostenvoranschlag von rund 5 Millionen Franken und eine nationale Regatta. KI nutze ich selbst: Ein Assistent darf bei mir Mails und Kalender lesen, die Anbindung habe ich gebaut. Für den Ruderclub habe ich einen zweiten gebaut. Ich komme zu Ihnen in den Betrieb und auf die Baustelle.",
       "reliableTitle": "Auf mich ist Verlass. Das heisst konkret:",
       "reliable1": "Antwort spätestens am nächsten Arbeitstag",
       "reliable2": "Fixpreis schriftlich, bevor es losgeht",
       "reliable3": "Sie reden immer mit mir",
       "reliable4": "Termine halte ich. Kommt etwas dazwischen, melde ich mich vorher.",
       "aboutCta": "Live zeigen lassen",
-      "aboutMiniMore": "Mehr über mich →",
+      "aboutMiniMore": "Mehr über mich",
       "bottomCtaHeading": "In 30 Minuten sehen Sie, was bei Ihnen ginge.",
       "bottomCtaSub": "Sie sagen, was Sie Zeit kostet. Ich zeige, was heute geht. Bringt es bei Ihnen nichts, sage ich es Ihnen.",
       "bottomCtaAgenda": "So läuft die halbe Stunde: 10 Minuten erzählen Sie, wo es klemmt. 15 Minuten zeige ich, was heute geht, mit Beispieldaten; wenn Sie wollen, sprechen Sie selbst eine Regie ins Handy. In den letzten 5 Minuten sagen Sie, ob Sie mehr wollen. Vorbereiten müssen Sie nichts.",
@@ -228,14 +239,19 @@
   },
   "footer": {
     "copy": "© 2026 Dominic Furchert",
-    "navigation": "Navigation",
+    "updated": "Stand {date}",
+    "sender": "Absender",
     "contact": "Kontakt",
-    "social": "Social",
-    "role": "KI-Werkzeuge für KMU · Zürcher Oberland",
+    "email": "E-Mail schreiben",
+    "reply": "Antwort spätestens am nächsten Arbeitstag",
+    "pages": "Seiten",
+    "legal": "Rechtliches",
+    "role": "KI-Werkzeuge für KMU",
     "location": "Zürcher Oberland",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
-    "privacySettings": "Datenschutz-Einstellungen"
+    "privacySettings": "Datenschutz-Einstellungen",
+    "homelab": "Homelab"
   },
   "analytics": {
     "consent": {
@@ -566,7 +582,7 @@
       "title": "Services",
       "kicker": "Service-Zustand",
       "adminOnly": "Nur Admin",
-      "subtitle": "CPU und Arbeitsspeicher pro Workload (höchster Container, Anteil an dessen Limit), tägliche Verfügbarkeit und Container-Neustarts der Namespaces apps und homeassistant. Daten aus Prometheus, bei jedem Seitenaufruf frisch geladen; die Historie ist auf dessen 14-tägige Aufbewahrung begrenzt.",
+      "subtitle": "CPU und Arbeitsspeicher pro Workload (höchster Container, Anteil an dessen Limit), tägliche Verfügbarkeit und Container-Neustarts des Namespaces apps. Daten aus Prometheus, bei jedem Seitenaufruf frisch geladen; die Historie ist auf dessen 14-tägige Aufbewahrung begrenzt.",
       "meta": "Tage in Zürcher Zeit · geladen {time}",
       "unavailable": "Prometheus nicht erreichbar — keine Daten angezeigt.",
       "partial": "Einige Daten konnten nicht geladen werden: {groups}. Betroffene Werte zeigen —.",
@@ -869,7 +885,6 @@
         "service": "Spring Authorization Server",
         "issuer": "issuer · {issuer} · Port 8080 · K3s/apps",
         "discovery": "Discovery",
-        "swagger": "Swagger",
         "usersActive": "Benutzer · aktiv",
         "usersActiveSub": "{admins} Admins",
         "usersFirstPage": "{admins} Admins · nur erste {count}",
@@ -921,7 +936,7 @@
         "role": "Rolle",
         "status": "Status",
         "password": "Initiales Passwort",
-        "passwordHint": "8–72 Zeichen · als bcrypt-Hash gespeichert; nie über die API zurückgegeben.",
+        "passwordHint": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten · als bcrypt-Hash gespeichert; nie über die API zurückgegeben.",
         "reset": "Passwort zurücksetzen",
         "resetCancel": "× abbrechen",
         "newPassword": "neues Passwort",
@@ -991,13 +1006,18 @@
         "unexpected": "Unerwartete Antwort vom auth-service.",
         "fields": {
           "username": "3–50 Zeichen.",
+          "usernameTaken": "Dieser Benutzername ist vergeben. Bitte einen anderen wählen.",
+          "usernameReserved": "Dieser Name ist für einen Client reserviert. Bitte einen anderen wählen.",
           "email": "Gültige E-Mail-Adresse angeben (max. 100).",
-          "password": "8–72 Zeichen.",
-          "newPassword": "8–72 Zeichen.",
+          "emailTaken": "Diese E-Mail-Adresse gehört schon zu einem Konto.",
+          "password": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
+          "newPassword": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
           "role": "USER oder ADMIN wählen.",
           "status": "ACTIVE oder INACTIVE wählen.",
           "id": "Ungültige ID.",
           "clientId": "[a-z0-9-] verwenden, 3–32 Zeichen.",
+          "clientIdTaken": "Diese Client-ID gibt es schon. Bitte eine andere wählen.",
+          "clientIdReserved": "Diese Client-ID ist reserviert. Bitte eine andere wählen.",
           "description": "Max. 200 Zeichen."
         }
       }
@@ -1183,9 +1203,5 @@
         }
       }
     }
-  },
-  "common": {
-    "menu": "Menu",
-    "homelab": "Homelab"
   }
 }

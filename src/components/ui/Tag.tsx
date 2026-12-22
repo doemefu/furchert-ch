@@ -1,6 +1,6 @@
-// Ported verbatim from the prototype (shared.jsx Tag).
-// `contrast`: no-op since #151 (all grey tag text is --n-60 now); kept so the
-// /automation call sites (#145) stay unchanged.
+// Quiet text tag for a kind or a status (redesign «Formular», PR 6). Looks live
+// in globals.css (`.tag`); the dashboard keeps its ETHON look via `.ethon .tag`.
+// `blue` marks the emphasised tag (accent wash on public pages, blue wash in the dashboard).
 import type { ReactNode } from 'react';
 
 export function Tag({
@@ -9,21 +9,9 @@ export function Tag({
 }: {
   children: ReactNode;
   blue?: boolean;
-  contrast?: boolean;
 }) {
   return (
-    <span
-      style={{
-        fontFamily: 'var(--mono)',
-        fontSize: 'var(--fs-12)',
-        padding: '.25rem .5rem',
-        background: blue ? 'var(--blue-wash)' : 'var(--n-10)',
-        border: `1px solid ${blue ? 'rgba(14,60,166,.2)' : 'rgba(162,167,176,.3)'}`,
-        borderRadius: '2px',
-        color: blue ? 'var(--blue-base)' : 'var(--n-60)',
-        whiteSpace: 'nowrap',
-      }}
-    >
+    <span className="tag" data-emph={blue ? '' : undefined}>
       {children}
     </span>
   );

@@ -4,8 +4,259 @@ All notable changes per milestone. Newest first.
 
 ## [Unreleased]
 
+### Removed
+
+- **«Latin & Cuban Music»** from the interests on `/about` (DE and EN, #231); the
+  page's sitemap date moves to 2026-12-21.
+
+### Changed
+
+- **Service health no longer tracks the `homeassistant` namespace**: the in-cluster
+  Home Assistant was removed on 2026-12-12, so `SERVICE_HEALTH_NAMESPACES` in
+  `src/data/service-health.ts` is now `apps` only (subtitle text updated in de/en).
+- **`DateTimeStrip` reads the browser time zone with `useSyncExternalStore`** (#66)
+  instead of an effect that sets state; the `react-hooks/set-state-in-effect`
+  exemption and the `key={locale}` remount are gone. Same output: Zurich time in
+  the server HTML, the browser's zone after hydration.
+- **Docs-only pushes to `main` build no image** (#245), so Flux no longer restarts the
+  site for them; `gh workflow run build.yml --ref main` forces a build. `docs/` and
+  `LICENSE` are now excluded from the Docker build context.
+
+### Fixed
+
+- **JSON-LD dates are ISO 8601 date-times** (Search Console warning «Ungültiger
+  Datum/Uhrzeit-Wert für dateModified» on the ProfilePage). `jsonLd.ts` now
+  converts the date-only page dates to `YYYY-MM-DDT00:00:00+01:00` / `+02:00`
+  (Europe/Zurich, via `toIsoDateTime`) at serialization time. `PAGE_LAST_MODIFIED`
+  and the sitemap `lastmod` stay date-only.
+- **`/dashboard/auth` no longer links to a 404** (#127): the Swagger link is gone,
+  because auth-service's Swagger UI, OpenAPI documents and admin API are not served
+  on the public host since doemefu/homelab#306. They stay reachable through a
+  port-forward to `svc/auth-service`.
+- **Taken and reserved names on `/dashboard/auth`** (#248): a username, e-mail or
+  client id that auth-service refuses because it is taken or reserved now marks its
+  field and names the reason, instead of showing the format rule. For a username
+  that belongs to a client, both `409` (doemefu/homelab-auth-service#103) and the
+  older `400` work.
+
+### Changed
+
+- **`/dashboard/network` code split into one file per section** (#76): `NetworkShell.tsx`
+  keeps the data fetching and the layout, the shared parts live in `shared.tsx`. No
+  change to the rendered HTML or the API calls.
+- **Redesign cleanup, last PR (PR 11c/11, no copy change):** DM Mono is gone
+  from the public pages. It loads only in the dashboard
+  (`src/lib/dashboardFont.ts`, applied on the `.ethon` layout wrapper and on the
+  two portalled drawers), so public pages request one font file (Archivo)
+  instead of three; the dashboard sign-in gate renders byte-identical in
+  headless screenshots, and a source test (`fontScope.test.ts`) keeps DM Mono
+  inside the dashboard. LegalPage `labelMono` is the plain sentence-case
+  `label`; the contact page's «Or directly» block loses its mono upper-case
+  labels. Visible changes on public pages: body text is `--text-1`; the blue
+  input focus applies in the dashboard only (the contact form keeps its accent
+  focus); the page scrollbar uses the redesign colours (the dashboard keeps its
+  old one); e-mail, GitHub and LinkedIn links on the contact page and the
+  e-mail on imprint and privacy are brick `.text-link`s (the contact page ones
+  with a 44px tap height and an «opens in a new tab» hint); the consent bar sits
+  on `--surface-raised` with a sentence-case current-choice label. Removed:
+  `.hover-card`, `.stat-grid-4`, the unused `--tier-*`, `--blue-dark`,
+  `--blue-light` and `--fs-lead/h2/title/hero` tokens and the dead `icon`
+  fields of `it`, `rowing`, `homelab-lab` and `projects` data. The new-tab hint
+  is one shared key (`common.newTab`). Footer lists carry `role="list"`;
+  `PrivacySettingsLink` takes an optional `style`. The /automation tile list has
+  no extra side padding (one left edge; opened tiles are shorter at 390px).
+  Project pages without homelab sections no longer leave a double section gap
+  above the buttons. Page heads no longer draw a hairline that stopped at the
+  content edge; /about, /it and /rowing are now separated by whitespace (and
+  their next section's 2px rule where there is one), the home «Woran ich
+  arbeite» list loses its first hairline below the 2px head rule, and the
+  contact page gets a full-width hairline above its columns.
+
+- **/automation leftovers in the «Formular» system** (redesign PR 11b/11, visual
+  only, no copy change): no mono, upper-case or tracked label left in `<main>`
+  (labels are sentence case, 13-14px, `--text-2`/`--text-3`; `labelMono` is now
+  `labelText`, `fieldLabel`/`cardTitle`/`bodyText`/`footnoteStyle` and `HAIRLINE`
+  use the redesign tokens). The hero loses the ETHON dot pattern, the `--n-10`
+  band and the blue heading accent (page-head `.ph-*` classes). The example
+  draft is a FieldList with highlighter marks; panels are `.cell`s on
+  `--surface-raised`, `--surface-card` and `--accent-wash`, so text sits on the one
+  left edge, pricing steps included. Disclosures and the FAQ have 44px tap
+  targets and a plain + / ×. «Wer ich bin» is a ruled list, the closing call to
+  action is the forest `.band.on-dark`, `.sticky-cta-micro` is no longer mono.
+  «2,5 Std.» in the example data uses a no-break space.
+- **Inner pages in the «Formular» system** (redesign PR 11a/11): /about, /it,
+  /rowing, /projects and /projects/[slug] (incl. the homelab sections and the
+  live status) lose all mono, upper-case and tracked labels, `--n-*` body text,
+  italics and `--n-10` fills. New `.sl`/`.tl`/`.xc`/`.ts`/`.pj-*`/`.lh-*`
+  classes in `globals.css`: about timeline with tabular-nums years, `ExpCard` as a
+  ruled row without icon box (one left edge), /it tech stack as FieldList,
+  /projects as the PR 10 directory rows, project page with a text-link breadcrumb,
+  homelab section heads in the `.dir-head` heading style. /rowing loses the photo
+  placeholder (`pages.rowing.photoCaption` removed); the redundant labels
+  «Was läuft» / «Live-Status» are dropped from the homelab page. Copy and page
+  dates are unchanged. `labelMono` removed from about (automation keeps its own
+  for PR 11b).
+
+- **Home areas as a ruled directory, forest closing band, no Homelab band**
+  (redesign PR 10/11): the start page is now hero, example sheet, «Woran ich
+  arbeite», closing band, footer. The areas are ruled directory rows (the offer
+  largest) with text links that name their destination and carry no arrow
+  (`teasers.<key>.go`). `CTAStrip` is the flat forest band (`--band`, `.on-dark`)
+  with «Live zeigen lassen» (inverse) and «E-Mail schreiben» (outline). Removed
+  from the home page: `HomeStatusLine` (the live status stays on
+  `/projects/homelab`), the experience/engagement grid and the stat row (their
+  facts stay on /about, /rowing and /it and in `llms.txt`; the `experience`,
+  `engagement` and `home-stats` data modules are deleted), the icons, «MEHR»
+  and the mono/uppercase bits. Dead code from the status line is gone too:
+  `countLab` (with its tests) and the `onDark` prop of `StatusLabel`.
+  Messages removed: `teasers.more`, `cta.examples`, `pages.home.areas`,
+  `pages.home.status.*`, and the unused `about.label`, `about.exp`,
+  `about.eng`; added: `teasers.<key>.go`, `cta.email`. Each area is one row
+  with the link on the title (stretched over the row, destination label as
+  its description). At 390 px the page shrinks from
+  4873 to 3075 px (DE).
+
+- **Home hero as a form head with the name** (redesign PR 9/11): the hero opens
+  with the `FieldHead` Wer / Was / Wo (plus Antwort from 64rem): «Dominic
+  Furchert / Software Engineer», «KI für KMU», «Zürcher Oberland» (EN: Who /
+  What / Where / Reply, «Zurich»). The name now stands once in the content; the
+  subtitle starts with the offer. The H1 keeps its wording and is set in Archivo
+  at `--stretch-display` and `--text-hero`; the eyebrow (`hero.label`) and
+  the dot grid are gone. Below 64rem the hero is one column (head, H1, subtitle,
+  two buttons side by side, example sheet) so the sheet head sits in the first
+  phone screen; from 64rem the text is left and the sheet right under the
+  full-width head. The photo slot renders only when `PORTRAIT_SRC`
+  (`src/data/portrait.ts`, `null` for now) is set; `FieldRow` got an optional
+  `photoSrc`. Keys: `hero.head.*` added, `hero.label` removed, `hero.sub` without
+  the name.
+
+- **Section heads, page header and page surface** (redesign PR 8/11): `PageHeader`
+  and the shared section styles (`sectionStyles.ts`, the home head) use Archivo
+  at `--stretch-heading` / `--stretch-display`, a sentence-case 14px label in
+  `--text-3` instead of the mono uppercase eyebrow, a lead in `--text-2` and a
+  2px ink rule over each section head; sections are spaced with `--section-y`.
+  The legal and about section heads are labels only (sentence case, 2px rule).
+  One left edge: the `.border-x` frame only shows from 64rem (the container then
+  pads its content by `--gutter`), below 64rem there is none, so text gets the
+  full width minus the gutter and the double margins (hero, consent bar, footer,
+  contact columns) are gone. Plain grid cells (`.cell`) bleed by `--gutter` so
+  hairlines run edge to edge while the text keeps the one left edge. The body is
+  on `--surface-page`. All public focusable elements use a `--text-1` focus ring;
+  the dashboard (`.ethon`, also its portalled drawers) keeps the blue ring, its
+  own frame, background and padding. The shared header and footer pad by
+  `--gutter` from 64rem, so they sit further in on /dashboard as well. The phone
+  menu also marks elements appended to `<body>` after it opened (the consent-bar
+  host) `inert` (`MutationObserver`, `inertize` in `lib/a11y/drawer.ts`,
+  unit-tested). Content and section order are unchanged.
+
+- **/automation example tiles restyled as «Formular» sheets** (redesign PR 7b/11):
+  `WowTiles` uses FieldList/FieldRow rows, highlighter marks instead of coloured
+  edges, a 1px ink border with `--radius`, sentence-case labels and no mono (36
+  mono/uppercase labels fewer on /automation); the «own» tile is no longer ETHON
+  blue. The last public arrow (tile CTA) is gone. The /automation text links
+  (`textLink` removed) use `.text-link` / `.text-link-block`. Number and unit
+  in the tile data (`120 m²`, `24 m`, `2,5 Std.`, `−4 °C`, `5.30 Uhr`) are
+  joined by a no-break space. Below 24rem the offer position table stacks
+  (item line, then quantity and price; the header row stays for screen readers,
+  the table keeps explicit ARIA roles). `FieldRow` takes an optional `style`;
+  the tile focus ring is now `--accent`; `Tag` loses its unused `contrast`
+  prop. Content, order and open/close behaviour are unchanged; the dashboard
+  keeps its look.
+
+- **Home example sheet rebuilt as a «Formular» sheet** (redesign PR 7/11): the
+  invented quote example in the home hero (`HomeOfferSheet`) is now a card with a
+  1px ink border and radius 4 under a 2px ink rule, label line (Archivo 13px) plus the title in Archivo
+  at 80 % stretch (the title only), one `FieldRow` per step (incoming mail with the from-line above
+  the subject, found quote as a blue highlighter mark, position list, questions as
+  amber highlighter marks) and a closing line in weight 500. The position list is a
+  real `<table>` with column headers (Pos./Position/Menge), numbers and quantities
+  in tabular-nums, «Preise: aus Ihrer Kalkulation» shown once; at 320 px the quantity
+  column wraps instead of overflowing. All four positions now show on phones (the
+  `home-sheet-extra` hiding is gone). `FieldRow` gains `variant="text"` (16px, weight
+  400, may hold a table or list) and `meta` (14px `--text-2` line before the value).
+  New keys `pages.home.sheetRowMail`, `sheetPosNo`, `sheetPrices` (DE/EN); the
+  `/automation` data and WowTiles are unchanged.
+- **Form fields, tag, status LED and icons** (redesign «Formular» PR 6/11):
+  the /contact form uses 14px Archivo 500 sentence-case labels, 48px fields with
+  16px text, the `--field-border` frame (4.1:1), radius 4 and a 2px `--accent`
+  focus ring (`.cf-input` in `globals.css`). Errors use `--negative` with an alert
+  icon; `role="alert"` is unchanged and the phone field now also gets the red
+  frame. Form logic, validation, anti-spam, analytics and `from` are untouched.
+  `Tag` is a quiet text tag (raised surface, `--text-2`, 14px, radius 4, no mono);
+  `StatusDot`/`StatusLabel` use the LED tokens and a 14px Archivo label, still a
+  static square. `Icon` draws everything at stroke 1.5 and gains `alert`; `spark`
+  is gone (home «KI für KMU» teaser uses `flow`, «Weiteres Engagement» uses
+  `users`) and `boat` is redrawn as a rowing shell (also visible on the dashboard). The dashboard keeps its ETHON
+  look: a new `dashboard/layout.tsx` adds a `.ethon` wrapper (a plain wrapper `div`) and the
+  legacy tag, LED and 1.2 stroke styles live under `.ethon` in `globals.css`.
+- **Footer rebuilt** (redesign «Formular» PR 4/11): light footer under a 2px ink
+  rule, Archivo throughout (no mono, no all-caps labels). Four groups:
+  «Absender» (name, role and place on separate lines), «Kontakt» (e-mail link,
+  «Antwort spätestens am nächsten Arbeitstag», LinkedIn, GitHub), «Seiten» and
+  «Rechtliches» (Impressum, Datenschutz, Datenschutz-Einstellungen, language
+  link). Phone: two columns with the first two groups spanning both; from 48rem
+  four columns. Every link row is at least 44px high. The LinkedIn arrow is
+  gone; external links carry the screen-reader cue «(öffnet in neuem Tab)». The
+  bottom line shows «© 2026 Dominic Furchert», «Stand <date>» (the newest date
+  in `PAGE_LAST_MODIFIED`) and the quiet «Homelab» link with a lock icon to
+  `/dashboard`, the only place «Homelab» appears in the chrome. `footer.role`
+  is now «KI-Werkzeuge für KMU» without the place (the place is its own line);
+  `footer.navigation`/`social` are replaced by `sender`, `pages`, `legal`,
+  `email`, `reply`, `updated`, `homelab`. The GitHub icon and the «Kontakt» page link are gone from the footer (the
+  header carries «Kontakt»). Each footer list is labelled by its group title.
+  The e-mail link still renders the
+  address only in the browser.
+
+- **Header and phone menu rebuilt** (redesign «Formular» PR 3/11): the header
+  shows the wordmark «Dominic Furchert» in Archivo 500 on an opaque page-colour
+  bar. Desktop nav (from 901px) is sentence-case Archivo with a brick underline
+  on the active page, the language switch and «Kontakt» as the primary button;
+  it does not wrap between 901 and 1024px in DE and EN. On phones «Kontakt» is
+  an underlined text link next to a «Menü» / «Menu» button (hamburger icon,
+  turns into «Schliessen» / «Close» with an X); both targets are 44px high.
+  The new `MobileNav` is an opaque sheet under the header with a dim layer
+  behind it, two groups («Für Betriebe», «Über mich»), rows of at least 64px
+  with a title, a one-line explanation and a chevron, `aria-current` plus a
+  brick underline on the active page, and a language button. Focus moves into
+  the menu and is trapped (`nextTrapTarget`), Escape, the dim layer and any
+  link close it, focus returns to the button, body scroll is locked, and it
+  closes when the viewport grows past 900px. «Homelab» is gone from header
+  and menu (footer only, PR 4); the old `.burger` CSS and the `common.*`
+  messages are removed. The rest of the page is `inert` while the menu is open.
+  The header «Kontakt» entries carry the new source ids `header-contact`,
+  `header-contact-mobile` and `menu-contact`. From the #218 deploy, header
+  «Kontakt» clicks are recorded as `kind: cta` instead of `kind: nav` in web
+  analytics. New keys under `nav.*` (`menu`,
+  `close`, `navLabel`, `groupBusiness`, `groupAbout`, `switchLang`, `desc.*`).
+
+- **Buttons and text links restyled** (redesign «Formular» PR 2/11): `Btn` has
+  three variants (`primary`, `secondary`, `inverse`), Archivo 500 in sentence
+  case, 4px radius, 48px minimum height (40px small variant with a 44px tap
+  area), a visible focus ring and a press scale. Arrows are removed from all
+  button labels and from the public-page text links (messages and
+  `automation-calc`); remaining are the `WowTiles` tile links (PR 7b) and the
+  footer LinkedIn link (PR 4), and the dashboard is excluded. New `.text-link`
+  / `.text-link-block` style (1px underline, brick ink, 44px standalone tap
+  height). The CTA strip and the sticky CTA use
+  `Btn`. The two home hero buttons now sit side by side at 390px.
+
+- **Site-wide typeface is now Archivo** (redesign «Formular» PR 1, owner
+  decision 2026-11-19): DM Sans is replaced by Archivo (variable, width axis,
+  self-hosted via `next/font`, fallbacks: the generated Arial-based «Archivo Fallback»
+  is metric-matched, then Helvetica Neue, Arial and system-ui). All non-mono
+  text renders at 100% width; DM Mono stays until the
+  last redesign PR. The new design tokens are defined next to the ETHON tokens
+  and are not used by components yet.
+
 ### Added
 
+- **Form row and form head components** (redesign «Formular», PR 5/11): `FieldRow`
+  (field name above its value, optional second line; a `<div>` group of
+  `<dt>`/`<dd>`), `FieldList` (the `<dl>` wrapper for rows on their own) and
+  `FieldHead` (one `<dl>` with a 2px ink rule, hairlines, lead field, further
+  fields, an optional desktop-only `aside` field and an optional empty 4:5
+  photo slot). Not used on any page yet; the hero, example sheet and contact
+  page adopt them in later PRs.
 - **Usage statistics live** (#158, WA-6 of Epic doemefu/homelab#348,
   2026-11-09): the consent bar, the footer "Privacy settings" button and the
   consented tracker are turned on (`ANALYTICS_UI_ENABLED = true`), together
@@ -233,6 +484,13 @@ All notable changes per milestone. Newest first.
 
 ### Fixed
 
+- **CV claim residues after #211**: the /about stat "B.Sc. 2027" is now "UZH"
+  with "Bachelor Software Systems, expected 2027"; "BSc" is gone from the home
+  and /it cards; the 2026 timeline says "Aufbau" / "Building up" instead of
+  "Freelancer" (not registered as self-employed); `llms.txt` and the
+  /automation about text say "Software Systems", not "computer science" /
+  "Informatik"; the English copy keeps "Zurich area" (owner rule 2026-11-03). Lastmod bumped for `/`, `/about`, `/it`, `/automation`.
+
 - **Copilot data-boundary footnote and FAQ** (#165): /automation now names all
   three documented exceptions to the EU Data Boundary (Bing web search,
   Anthropic models if enabled, flex routing at peak load).
@@ -262,10 +520,17 @@ All notable changes per milestone. Newest first.
   Deploy only after the owner's zone DNS-record check (`DEPLOYMENT.md`
   "HSTS rollout"); the Cloudflare zone HSTS setting follows once this is
   live. Rollback: the app header without `includeSubDomains`.
+- **Development dependencies: `vite` 8.3.4 → 8.3.7 and `cross-spawn` 7.0.6 → 7.1.1**
+  (Dependabot alerts #117–#120), pinned via `pnpm.overrides` because both are
+  transitive (`vitest`, `eslint`). Drop the entries once `vitest` and `eslint`
+  resolve fixed versions on their own. Production dependencies are unchanged.
 - **CI supply-chain hardening** (security review follow-up,
   doemefu/homelab-device-service#126): a new `ci.yml` job `pin-check` fails
   unless every `uses:` is a local action, a full commit SHA or a
-  digest-pinned `docker://` image; the `build` and `merge` jobs of
+  digest-pinned `docker://` image (it parses the workflow YAML with
+  `.github/scripts/check_action_pins.py`, the same check as the sibling
+  repos, so quoted, flow-style and anchored keys count and comments are
+  ignored); the `build` and `merge` jobs of
   `build.yml` push only on a push to `refs/heads/main`; every `setup-buildx-action`
   step runs a BuildKit image pinned by tag + digest; Dependabot waits 7 days
   before proposing a new action release.

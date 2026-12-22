@@ -1,38 +1,59 @@
 {
+  "common": {
+    "newTab": "(opens in a new tab)"
+  },
   "nav": {
     "about": "About",
     "it": "IT",
     "rowing": "Rowing",
-    "projects": "Projects",
+    "projects": "Software projects",
     "automation": "AI for SMEs",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "navLabel": "Main menu",
+    "groupBusiness": "For businesses",
+    "groupAbout": "About me",
+    "switchLang": "Deutsch",
+    "desc": {
+      "automation": "Dictate a report instead of typing, a quote drafted from the enquiry",
+      "contact": "30-minute live demo, free, at your site or by video",
+      "about": "Software engineer. Club president. Firefighter",
+      "it": "COBOL at UBS, IT audit internship at KPMG, studies at UZH",
+      "rowing": "President of the Rapperswil-Jona rowing club",
+      "projects": "Own login service, IoT platform, AI assistant for the rowing club"
+    }
   },
   "hero": {
-    "label": "Software Engineer · AI for SMEs · Zurich",
-    "title1": "It isn't done",
+    "head": {
+      "whoLabel": "Who",
+      "who": "Dominic Furchert",
+      "whoRole": "Software Engineer",
+      "whatLabel": "What",
+      "what": "AI for SMEs",
+      "whereLabel": "Where",
+      "where": "Zurich",
+      "replyLabel": "Reply",
+      "reply": "by the next working day at the latest"
+    },
+    "title1": "AI in your business isn't done",
     "title2": " until your people use it.",
-    "sub": "Dominic Furchert, based near Zurich. I show you in your own daily work where AI saves time, set up one workflow so that it works, and measure after 6 weeks whether it is used.",
-    "cta1": "Background and projects",
+    "sub": "I help small businesses save office time with AI, for example on quotes, reports and e-mails.",
+    "cta1": "About me",
     "cta2": "AI for your business",
     "seeProjects": "See projects"
   },
   "teasers": {
-    "it": { "title": "IT & Tech", "text": "COBOL at UBS, IT audit at KPMG, embedded systems at AMZ Racing, studies at UZH." },
-    "rowing": { "title": "Rowing", "text": "President of the Rapperswil-Jona Rowing Club. Head of safety on the organising committee of the National Regatta Schmerikon." },
-    "projects": { "title": "Projects", "text": "Own login service, IoT platform from ESP32 to dashboard, AI assistant for the rowing club. All on my own k3s cluster." },
-    "automation": { "title": "AI for SMEs", "text": "Dictate reports instead of typing them, draft quotes from enquiries: one workflow from your daily work, set up and measured after 6 weeks." },
-    "more": "More →"
-  },
-  "about": {
-    "label": "About me",
-    "exp": "Experience",
-    "eng": "Engagement & Roles"
+    "it": { "title": "IT & Tech", "text": "COBOL at UBS, IT audit internship at KPMG, embedded systems at AMZ Racing, studies at UZH.", "go": "More on IT" },
+    "rowing": { "title": "Rowing", "text": "President of the Rapperswil-Jona Rowing Club. Head of safety on the organising committee of the National Regatta Schmerikon.", "go": "More on rowing" },
+    "projects": { "title": "Software projects", "text": "Own login service, IoT platform from ESP32 to dashboard, AI assistant for the rowing club. All on my own k3s cluster.", "go": "See the projects" },
+    "automation": { "title": "AI for SMEs", "text": "Dictate reports instead of typing them, draft quotes from enquiries: one workflow from your daily work, set up and measured after 6 weeks.", "go": "Examples and process" }
   },
   "cta": {
     "together": "A business or a project?",
     "togsub": "Businesses: a 30-minute live demo, free, on site or by video. For engineering roles and tech projects from infrastructure to full stack: write to me.",
     "primary": "See it live",
-    "examples": "See the examples first →"
+    "email": "Write an email"
   },
   "contact": {
     "label": "Contact",
@@ -74,7 +95,7 @@
     "sentSub": "I'll get back to you by the next working day at the latest, by email, or by phone if you asked for a call back.",
     "sentSubDemo": "I'll get back to you by the next working day at the latest with two suggested dates for the live demo, by email, or by phone if you asked for a call back. You don't need to prepare anything.",
     "sentPhone": "I'll call you on {phone}.",
-    "sentBack": "Back to the examples →",
+    "sentBack": "Back to the examples",
     "errorInvalid": "Please enter your name and a valid email address. For a call back, your phone number is enough.",
     "errorPhone": "Please enter a valid phone number.",
     "errorServer": "That didn't work. Please try again later or email {email} directly.",
@@ -82,20 +103,13 @@
   },
   "pages": {
     "home": {
-      "areas": "Areas",
       "areasTitle": "What I work on",
-      "sheetTag": "Example with invented names",
-      "sheetTitle": "One workflow: enquiry becomes draft quote",
-      "sheetAlt": "Example of a quote drafted from a customer enquiry",
-      "status": {
-        "checking": "Checking status",
-        "allUp": "All {total} public services are running",
-        "someDown": "{down} of {total} services down right now",
-        "partial": "{up} of {total} services running, the rest unknown",
-        "unknown": "Status not available right now",
-        "facts": "Homelab · {nodes} machines in the cluster",
-        "link": "See live status"
-      },
+      "sheetTag": "Example from a construction firm, names invented",
+      "sheetTitle": "AI turns the customer's enquiry into a draft quote",
+      "sheetAlt": "Example: AI drafts a quote from a customer enquiry for a construction firm",
+      "sheetRowMail": "Incoming e-mail",
+      "sheetPosNo": "No.",
+      "sheetPrices": "Prices: {note}",
       "metaTitle": "Dominic Furchert | Software Engineer · AI for SMEs",
       "metaDescription": "Dominic Furchert, software engineer near Zurich, sets up one AI workflow in SMEs and measures whether it is used. Plus projects, homelab, rowing."
     },
@@ -111,9 +125,9 @@
     "it": {
       "headerLabel": "IT & Tech",
       "headerTitle": "From mainframe to microservice architecture.",
-      "headerSub": "Professional experience in major banks, consulting, Formula Student and my own studies.",
+      "headerSub": "Apprenticeship at UBS, IT audit internship at KPMG, Formula Student at AMZ Racing, studies at UZH.",
       "metaTitle": "IT experience: UBS, KPMG, AMZ Racing, UZH | Dominic Furchert",
-      "metaDescription": "Dominic Furchert's experience and tech stack: COBOL batch systems at UBS, IT audits at KPMG, embedded systems at AMZ Racing, studies at UZH.",
+      "metaDescription": "Dominic Furchert's experience and tech stack: COBOL batch systems at UBS, IT audit internship at KPMG, embedded systems at AMZ Racing, studies at UZH.",
       "techStack": "Tech Stack"
     },
     "rowing": {
@@ -121,8 +135,7 @@
       "headerTitle": "200 members. A national regatta. A CHF 5M project.",
       "headerSub": "Voluntary, and at least as instructive as any computer-science module.",
       "metaTitle": "President, Rapperswil-Jona Rowing Club | Dominic Furchert",
-      "metaDescription": "Dominic Furchert, president of the Rapperswil-Jona Rowing Club (about 200 members), is safety chief of the Schmerikon regatta (about 1,500 athletes).",
-      "photoCaption": "Photo · Regatta Schmerikon"
+      "metaDescription": "Dominic Furchert, president of the Rapperswil-Jona Rowing Club (about 200 members), is safety chief of the Schmerikon regatta (about 1,500 athletes)."
     },
     "projects": {
       "headerLabel": "Projects",
@@ -131,20 +144,18 @@
       "metaTitle": "Projects: IoT, homelab and AI | Dominic Furchert",
       "metaDescription": "Dominic Furchert's own projects: an IoT platform with ESP32 and MQTT, a k3s homelab built with Ansible, an AI assistant for the rowing club, a login service.",
       "techStack": "Tech Stack",
-      "details": "Details →",
+      "details": "Details",
       "allRepos": "All repos on GitHub",
       "crumbBack": "Projects",
-      "backAll": "← All projects"
+      "backAll": "All projects"
     },
     "lab": {
       "metaTitle": "Homelab: k3s cluster with live status",
       "metaDescription": "Dominic Furchert's private homelab: a k3s cluster of Raspberry Pis and MacBook Airs with its own login service, IoT and AI. With live service status.",
-      "showcaseLabel": "What runs",
       "showcaseHeading": "What runs in the homelab?",
       "showcaseLead": "A k3s cluster of four machines with its own login service, IoT platform, network monitoring and AI services, managed as code and documented on GitHub.",
       "showcaseUpdated": "Description last updated",
       "reposLabel": "Code on GitHub",
-      "statusLabel": "Live status",
       "statusHeading": "Is the homelab running right now?",
       "statusLead": "The display refreshes about once a minute from the cluster metrics. For each public service it shows whether it is running now and what share of the time it was ready over the last {days} days.",
       "statusNote": "This is measured inside the cluster (at least one pod is ready), not from outside. Restarts and updates count as downtime; time when a service is deliberately switched off does not count. The homelab is private and runs without any guarantee.",
@@ -175,7 +186,7 @@
       "heroTileCtaSimilar": "See something like it live",
       "heroCta": "See it live",
       "heroCtaMicro": "30 min · free · at your firm or by video",
-      "heroCallback": "Prefer the phone? Request a call back →",
+      "heroCallback": "Prefer the phone? Request a call back",
       "areaServed": "Zurich area",
       "workLabel": "How I work",
       "workHeading": "You know your firm. I know the tools.",
@@ -205,14 +216,14 @@
       "privacyRight3": "Before the start you get a data sheet: which tool processes which data where, with all exceptions.",
       "privacyFootnote": "According to Microsoft, Copilot processes prompts within the EU Data Boundary, which includes Switzerland, and does not use them for training. Exceptions: search queries sent to Bing when web search is on, Anthropic models if they are enabled (off by default in the EU and EFTA), and overflow at peak load, when prompts may also be processed in the USA, Canada or Australia (on by default for accounts created from 25 March 2026, can be switched off). Microsoft does not commit to processing in Switzerland only. I do not give legal advice.",
       "aboutMiniRole": "AI tools for SMEs · Zurich",
-      "aboutMiniText": "I work in the Zurich area. I did my apprenticeship as an application developer (EFZ) at UBS and an IT audit internship at KPMG. Today I study computer science at the University of Zurich. As president I lead a rowing club with about 200 members, including a multi-million-franc infrastructure project and a national regatta. I use AI myself: an assistant may read my email and calendar, and I built the connection. I built a second one for the rowing club. I come to you, to your firm and to your sites.",
+      "aboutMiniText": "I work in the Zurich area. I did my apprenticeship as an application developer (EFZ) at UBS and an IT audit internship at KPMG. Today I study Software Systems at the University of Zurich. As president I lead a rowing club with about 200 members, including an infrastructure project with a cost estimate of about 5 million francs and a national regatta. I use AI myself: an assistant may read my email and calendar, and I built the connection. I built a second one for the rowing club. I come to you, to your firm and to your sites.",
       "reliableTitle": "You can rely on me. In practice that means:",
       "reliable1": "A reply by the next working day at the latest",
       "reliable2": "A fixed price in writing before anything starts",
       "reliable3": "You always deal with me",
       "reliable4": "I keep appointments. If something comes up, I let you know beforehand.",
       "aboutCta": "See it live",
-      "aboutMiniMore": "More about me →",
+      "aboutMiniMore": "More about me",
       "bottomCtaHeading": "In 30 minutes you see what would work at your firm.",
       "bottomCtaSub": "You tell me what takes up your time. I show you what works today. If it won't help you, I'll tell you.",
       "bottomCtaAgenda": "How the half hour goes: for 10 minutes you tell me where things get stuck. For 15 minutes I show you what works today, with sample data; if you like, you speak a Regie report into the phone yourself. In the last 5 minutes you tell me whether you want more. You don't need to prepare anything.",
@@ -228,14 +239,19 @@
   },
   "footer": {
     "copy": "© 2026 Dominic Furchert",
-    "navigation": "Navigation",
+    "updated": "Updated {date}",
+    "sender": "Sender",
     "contact": "Contact",
-    "social": "Social",
-    "role": "AI tools for SMEs · Zurich",
+    "email": "Write an email",
+    "reply": "A reply by the next working day at the latest",
+    "pages": "Pages",
+    "legal": "Legal",
+    "role": "AI tools for SMEs",
     "location": "Zurich",
     "imprint": "Imprint",
     "privacy": "Privacy",
-    "privacySettings": "Privacy settings"
+    "privacySettings": "Privacy settings",
+    "homelab": "Homelab"
   },
   "analytics": {
     "consent": {
@@ -566,7 +582,7 @@
       "title": "Services",
       "kicker": "Service health",
       "adminOnly": "Admin only",
-      "subtitle": "CPU and memory per workload (highest container, share of its limit), daily availability and container restarts for the apps and homeassistant namespaces. Data from Prometheus, loaded fresh on every page view; history is limited to its 14-day retention.",
+      "subtitle": "CPU and memory per workload (highest container, share of its limit), daily availability and container restarts for the apps namespace. Data from Prometheus, loaded fresh on every page view; history is limited to its 14-day retention.",
       "meta": "Days in Europe/Zurich time · loaded {time}",
       "unavailable": "Prometheus unavailable — no data shown.",
       "partial": "Some data could not be loaded: {groups}. Affected values show —.",
@@ -869,7 +885,6 @@
         "service": "Spring Authorization Server",
         "issuer": "issuer · {issuer} · port 8080 · K3s/apps",
         "discovery": "discovery",
-        "swagger": "swagger",
         "usersActive": "Users · active",
         "usersActiveSub": "{admins} admins",
         "usersFirstPage": "{admins} admins · first {count} only",
@@ -921,7 +936,7 @@
         "role": "Role",
         "status": "Status",
         "password": "Initial password",
-        "passwordHint": "8–72 characters · stored as a bcrypt hash; never returned via API.",
+        "passwordHint": "15–72 characters, not a common password, not containing the username or email · stored as a bcrypt hash; never returned via API.",
         "reset": "reset password",
         "resetCancel": "× cancel",
         "newPassword": "new password",
@@ -991,13 +1006,18 @@
         "unexpected": "Unexpected response from auth-service.",
         "fields": {
           "username": "3–50 characters.",
+          "usernameTaken": "This username is taken. Choose another one.",
+          "usernameReserved": "This name is reserved for a client. Choose another one.",
           "email": "Enter a valid email address (max 100).",
-          "password": "8–72 characters.",
-          "newPassword": "8–72 characters.",
+          "emailTaken": "This email address already belongs to an account.",
+          "password": "15–72 characters, not a common password, not containing the username or email.",
+          "newPassword": "15–72 characters, not a common password, not containing the username or email.",
           "role": "Choose USER or ADMIN.",
           "status": "Choose ACTIVE or INACTIVE.",
           "id": "Invalid id.",
           "clientId": "Use [a-z0-9-], 3–32 characters.",
+          "clientIdTaken": "This client ID already exists. Choose another one.",
+          "clientIdReserved": "This client ID is reserved. Choose another one.",
           "description": "Max 200 characters."
         }
       }
@@ -1183,9 +1203,5 @@
         }
       }
     }
-  },
-  "common": {
-    "menu": "Menu",
-    "homelab": "Homelab"
   }
 }

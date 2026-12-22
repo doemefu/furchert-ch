@@ -36,6 +36,26 @@ const KNOWN_FIELDS = new Set([
   'description',
 ]);
 
+// auth-service's constant `details` texts (its INTERFACES.md, "Error messages
+// (#151)") → key under `errors.fields`. Everything else keeps the format rule.
+const REFUSED: Record<string, Record<string, string>> = {
+  username: { 'already in use': 'usernameTaken', 'not available': 'usernameReserved' },
+  email: { 'already in use': 'emailTaken' },
+  clientId: { 'already exists': 'clientIdTaken', 'not available': 'clientIdReserved' },
+};
+const REFUSED_KEYS = new Set(Object.values(REFUSED).flatMap((reasons) => Object.values(reasons)));
+
+/** `fieldErrors` with message keys when every detail is a known refusal (#248), else null. */
+export function refusedFields(details: Record<string, string> | undefined): Record<string, string> | null {
+  const entries = Object.entries(details ?? {}).map(([field, text]) => [field, REFUSED[field]?.[text]] as const);
+  return entries.length > 0 && entries.every(([, key]) => key) ? Object.fromEntries(entries) : null;
+}
+
+/** Message key for the error of `field`: the refusal reason, or the field's format rule. */
+export function fieldErrorKey(field: string, value: string | undefined): string {
+  return value !== undefined && REFUSED_KEYS.has(value) ? value : field;
+}
+
 /** True when `FieldError` shows an error for `field`. */
 export function hasFieldError(state: ActionState, field: string): boolean {
   return state.status === 'error' && !!state.fieldErrors?.[field] && KNOWN_FIELDS.has(field);
@@ -56,7 +76,8 @@ export function checkEmail(v: string): string | null {
   return v.length <= 100 && EMAIL.test(v) ? null : 'email';
 }
 export function checkPassword(v: string): string | null {
-  return v.length >= 8 && v.length <= 72 ? null : 'password';
+  // auth-service policy (doemefu/homelab-auth-service#150): 15 to 72 (bytes there; characters here, the server re-checks).
+  return v.length >= 15 && v.length <= 72 ? null : 'password';
 }
 export function checkClientId(v: string): string | null {
   return CLIENT_ID.test(v) ? null : 'clientId';

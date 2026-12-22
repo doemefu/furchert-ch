@@ -1,15 +1,16 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ETHON design system — ported verbatim from the Claude Design prototype.
-   Fonts (DM Sans / DM Mono) are injected by next/font as --sans / --mono
-   (see src/lib/fonts.ts + the [locale] layout).
+   Tokens. The ETHON block below (`--n-*`, `--blue-*`, `--fs-*`, `--status-*`) and
+   DM Mono (`--mono`) are for the dashboard only (`.ethon`); public pages use the
+   redesign («Formular») tokens further down.
+   Fonts: Archivo is injected by next/font as --font-archivo and exposed as
+   --font-sans / --sans below (src/lib/fonts.ts, [locale] layout). DM Mono
+   (--mono) loads only in the dashboard (src/lib/dashboardFont.ts).
    a11y deviations from the prototype values: #151 (status dot tones, ink
    tokens, focus ring, button hover, motion tokens, darker muted text).
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --blue-dark:  #08183d;
   --blue-base:  #0e3ca6;
-  --blue-light: #3873c6;
   --blue-wash:  #eef6ff;
   --n-10:  #fafaff;
   --n-20:  #cdd2dc;
@@ -24,16 +25,7 @@
   --white: #ffffff;
   --header-h: 4rem;
   --card-px: 2rem; /* #167: card side padding; 1.25rem below 40rem */
-  /* Status / tier accents (used by project status pills and the check
-     marks of the /automation examples). Kept as plain tokens so the
-     palette stays in one place. */
-  --tier-high: #22c55e;
-  --tier-mid:  #f59e0b;
-  --tier-long: #94a3b8;
-  /* Dashboard status palette (online/wip/repo/offline/unknown). Visually
-     parallel to --tier-* today, kept semantically separate so a future tier
-     palette refresh doesn't silently change dashboard status colours
-     (and vice versa). */
+  /* Dashboard status palette (online/wip/repo/offline/unknown). */
   --status-online:  #1f9d55;
   --status-wip:     #d97706;
   --status-repo:    var(--n-50);
@@ -47,7 +39,7 @@
   --ease: cubic-bezier(.22,1,.36,1);
   --dur-fast: 150ms;
   --dur-enter: 400ms;
-  /* Type scale (B1): 11 steps, 12px floor. */
+  /* Dashboard type scale (B1): 11 steps, 12px floor. */
   --fs-12: .75rem;    /* mono labels, nav, tags, table heads */
   --fs-13: .8125rem;  /* buttons, section kickers, mono meta, small body */
   --fs-14: .875rem;   /* captions, secondary text */
@@ -55,39 +47,109 @@
   --fs-16: 1rem;      /* body */
   --fs-18: 1.125rem;  /* card and panel titles */
   --fs-24: 1.5rem;    /* dashboard titles and KPI figures */
-  --fs-lead: clamp(1rem, 1.4vw, 1.25rem);
-  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
-  --fs-title: clamp(2rem, 5vw, 3.5rem);
-  --fs-hero: clamp(2.4rem, 7vw, 4.75rem);
 }
+
+/* Redesign tokens (Formular / Oberland, decision 2026-11-19). Added next to the
+   ETHON tokens; public pages use these, the dashboard keeps ETHON via `.ethon`. */
+:root {
+  /* surfaces and text */
+  --surface-page: #f2f1ed;  --surface-card: #fbfaf8;  --surface-raised: #e6e4de;
+  --text-1: #1c1b19;  --text-2: #4d4841;  --text-3: #67615a;
+  --hairline: rgb(28 27 25 / .12);  --hairline-strong: rgb(28 27 25 / .22);
+  --rule: var(--text-1);
+  --field-border: #7a746b;
+
+  /* action and accent */
+  --button-primary: #1c1b19;  --button-primary-hover: #3a3631;
+  --accent: #9b3a22;  --accent-ink: #86321c;  --accent-wash: #f2e1d8;  --accent-on-dark: #e2875f;
+
+  /* example sheet highlighter */
+  --mark-source: #d9e5ee;  --mark-ask: #f1e3c4;
+
+  /* the one colour field per page */
+  --band: #22402a;  --on-band-1: #ffffff;  --on-band-2: #c9d6c0;
+
+  /* status */
+  --positive: #2e7a47;  --positive-led: #3f9a5c;  --warning: #8a5a00;  --warning-led: #b07a0c;
+  --negative: #b0263a;  --negative-led: #d23b4e;
+
+  /* type */
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --sans: var(--font-sans); /* legacy name used by existing components */
+  --stretch-display: 78%;  --weight-display: 560;
+  --stretch-heading: 80%;  --weight-heading: 540;
+  --text-13: .8125rem;
+  --text-14: .875rem;  --text-16: 1rem;  --text-17: 1.0625rem;  --text-18: 1.125rem;  --text-20: 1.25rem;
+  --text-h3: clamp(1.5rem, 1.35rem + .6vw, 1.6875rem);
+  --text-h2: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-hero: clamp(2.5625rem, 1.6rem + 4vw, 4.875rem);
+
+  /* shape */
+  --radius: 4px;
+
+  /* space and motion (--ease, --dur-fast, --dur-enter already exist above, same values) */
+  --space-1: .25rem;  --space-2: .5rem;   --space-3: .75rem;  --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+  --space-32: 8rem;
+  --gutter: var(--space-4);                    /* 16 phones; 32 from 40rem; 48 from 80rem */
+  --section-y: clamp(3rem, 2rem + 4vw, 6rem);  /* 48 -> 96 */
+  --card-pad: var(--space-5);                  /* 20 phones, 24 from 40rem */
+  --tap: 2.75rem;                              /* 44 px minimum target */
+  --dur-press: 120ms;
+  --dur-menu: 200ms;
+  --rise: 8px;
+  --stagger: 50ms;
+  --press-scale: .98;
+}
+@media (min-width: 40rem) { :root { --gutter: var(--space-8); --card-pad: var(--space-6); } }
+@media (min-width: 80rem) { :root { --gutter: var(--space-12); } }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
-  font-family: var(--sans), system-ui, sans-serif;
-  background: var(--n-10);
-  color: var(--n-100);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  background: var(--surface-page);
+  color: var(--text-1);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* ── LAYOUT ── */
+/* ── LAYOUT ── (redesign PR 8)
+   One left edge: below 64rem the container's margin is the --gutter and the
+   frame is gone, so text gets the full width minus the gutter. From 64rem the
+   `.border-x` frame returns and the container pads its content by --gutter so
+   no text touches a frame line. The dashboard (`.ethon`) keeps the old frame at
+   every width and no inner padding. */
 .container {
   width: 100%;
-  max-width: calc(100% - 3.5rem);
+  max-width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
+}
+@media (min-width: 64rem) {
+  .container { max-width: calc(100% - 3.5rem); }
+  .border-x {
+    border-left:  1px solid rgba(162,167,176,.22);
+    border-right: 1px solid rgba(162,167,176,.22);
+    padding-inline: var(--gutter);
+  }
 }
 @media (min-width: 80rem) {
   .container { max-width: min(100rem, calc(100% - 11rem)); }
 }
-/* #167: 16px page gutters and 20px card padding on phones. */
-@media (max-width: 39.99rem) {
-  :root { --card-px: 1.25rem; }
-  .container { max-width: calc(100% - 2rem); }
-}
-.border-x {
+.ethon { background: var(--n-10); color: var(--n-100); }
+.ethon .container { max-width: calc(100% - 3.5rem); }
+@media (min-width: 80rem) { .ethon .container { max-width: min(100rem, calc(100% - 11rem)); } }
+@media (max-width: 39.99rem) { .ethon .container { max-width: calc(100% - 2rem); } }
+.ethon .border-x {
   border-left:  1px solid rgba(162,167,176,.22);
   border-right: 1px solid rgba(162,167,176,.22);
+  padding-inline: 0;
+}
+/* #167: 20px card padding on phones. */
+@media (max-width: 39.99rem) {
+  :root { --card-px: 1.25rem; }
 }
 /* Cell grids inside .border-x whose cells draw border-right (#175): the grid
    reaches 1px into the frame and that pixel is clipped, so the last column's
@@ -97,26 +159,38 @@ body {
    grids, or the 1px reach is lost. */
 .cell-grid { margin-right: -1px; clip-path: inset(0 1px 0 0); }
 .cell-grid :focus-visible { outline-offset: -4px; }
+/* Plain cells (`.cell`, redesign PR 8): the grid bleeds by --gutter on both sides
+   (to the viewport edge below 64rem, to the frame line from 64rem) so the seams
+   and hairlines run edge to edge, while each cell's text sits on the one left
+   edge after its own --gutter padding. Grids with tinted panels are unaffected. */
+.cell-grid:has(> .cell) { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter) - 1px); }
+.cell { padding-inline: var(--gutter); }
 
 /* ── KEYFRAMES ── */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ── HOME HERO (#178) ──
-   The hero container keeps its min-height under the header; the split row is
-   a flex child that takes free height when the content below is short. Text left, example
-   sheet right from 64rem; one column (text, buttons, sheet) below. */
-.home-hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); }
-.home-hero-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-.home-hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: 4rem 1.5rem; }
-.home-hero-title { font-size: var(--fs-hero); }
+/* ── HOME HERO (#178, redesign PR 9) ──
+   Form head (Wer/Was/Wo, Antwort from 64rem), then headline, subtitle and the
+   two buttons, then the example sheet: below 64rem one column so the sheet
+   head sits in the first phone screen; from 64rem text 7fr left, sheet 5fr
+   right under the full-width head. */
+.home-hero-body { padding: var(--space-4) 0 var(--section-y); }
+.home-hero-split { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+.home-hero-text { min-width: 0; }
+.home-hero-title { margin-top: var(--space-4); font-size: var(--text-hero); font-stretch: var(--stretch-display); font-weight: var(--weight-display); line-height: 1; letter-spacing: -.005em; color: var(--text-1); text-wrap: balance; }
+.home-hero-sub { max-width: 34rem; margin-top: var(--space-3); font-size: var(--text-17); line-height: 1.5; color: var(--text-2); }
+.home-hero-btns { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.home-hero-btns .btn { padding-inline: .875rem; }
+.home-hero-btns .btn:first-child { flex: 1 1 auto; }
 @media (min-width: 64rem) {
-  .home-hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
-  .home-hero-title { font-size: var(--fs-title); }
-}
-@media (max-width: 39.99rem) {
-  .home-hero-split { padding: 3rem 1rem; }
-  .home-sheet-extra, .home-status-facts { display: none; }
+  .home-hero-body { padding-top: var(--space-10); }
+  .home-hero-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-16); align-items: start; margin-top: var(--space-8); }
+  .home-hero-title { margin-top: 0; line-height: .98; letter-spacing: -.01em; }
+  .home-hero-sub { margin-top: var(--space-5); font-size: var(--text-20); }
+  .home-hero-btns { margin-top: var(--space-8); }
+  .home-hero-btns .btn { padding-inline: 1.125rem; }
+  .home-hero-btns .btn:first-child { flex: none; }
 }
 
 /* ── PAGE ENTRY ── */
@@ -128,63 +202,91 @@ body {
 
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--n-10); }
-::-webkit-scrollbar-thumb { background: var(--n-20); border-radius: 3px; }
+::-webkit-scrollbar-track { background: var(--surface-raised); }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 3px; }
+/* The dashboard keeps its ETHON scrollbar (page scrollbar when a dashboard page shows). */
+.ethon ::-webkit-scrollbar-track, :root:has(.ethon)::-webkit-scrollbar-track { background: var(--n-10); }
+.ethon ::-webkit-scrollbar-thumb, :root:has(.ethon)::-webkit-scrollbar-thumb { background: var(--n-20); }
 
-/* ── RESPONSIVE NAV ── */
-@media (max-width: 820px) {
-  .desktop-nav { display: none !important; }
-  .burger { display: flex !important; align-items: center; justify-content: center; }
+/* ── HEADER AND PHONE MENU (redesign PR 3) ──
+   Phone first: wordmark, "Kontakt" text link and the menu button. From 901px
+   the desktop nav replaces them (the breakpoint moved to 900px in #215). */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--header-h); background: var(--surface-page); border-bottom: 1px solid var(--rule); }
+.site-header-in { height: 100%; display: flex; align-items: center; gap: var(--space-1); }
+.wm { margin-right: auto; display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 500; font-size: var(--text-17); line-height: 1.15; color: var(--text-1); text-decoration: none; white-space: nowrap; }
+.hd-k { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 .625rem; font-size: var(--text-16); color: var(--text-1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.mbtn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 .75rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface-card); font: 500 var(--text-16)/1 var(--font-sans); color: var(--text-1); cursor: pointer; }
+.dnav { display: none; align-items: center; gap: 2px; }
+.dnav a:not(.btn), .dnav button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 .625rem; font: 400 var(--text-16)/1 var(--font-sans); color: var(--text-2); text-decoration: none; white-space: nowrap; background: none; border: 0; cursor: pointer; }
+.dnav a[aria-current] { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.dnav .dnav-lang { color: var(--text-3); }
+.dnav .btn { margin-left: var(--space-2); }
+.mnav-dim { position: fixed; inset: var(--header-h) 0 0; z-index: 96; background: color-mix(in srgb, var(--text-1) 50%, transparent); animation: mnavFade var(--dur-menu) var(--ease) both; }
+.mnav { position: fixed; inset: var(--header-h) 0 auto; z-index: 97; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; background: var(--surface-page); border-bottom: 1px solid var(--rule); padding: var(--space-1) var(--gutter) var(--space-6); animation: mnavRise var(--dur-menu) var(--ease) both; }
+.mnav[hidden], .mnav-dim[hidden] { display: none; }
+.mnav-grp { border-top: 1px solid var(--rule); padding-top: .625rem; margin-top: .75rem; }
+.mnav-grp:first-child { margin-top: var(--space-2); border-top-width: 2px; }
+.mnav-lab { display: block; font-size: var(--text-14); color: var(--text-3); }
+.mnav-i { display: grid; grid-template-columns: 1fr 16px; gap: 2px .75rem; align-items: center; padding: .625rem 0; min-height: 4rem; border-bottom: 1px solid var(--hairline-strong); color: var(--text-1); text-decoration: none; }
+.mnav-i b { font-weight: 500; font-size: var(--text-18); line-height: 1.3; justify-self: start; }
+.mnav-i span { grid-column: 1; font-size: var(--text-14); color: var(--text-3); line-height: 1.4; }
+.mnav-i svg { grid-column: 2; grid-row: 1 / span 2; color: var(--text-3); }
+.mnav-i[aria-current] b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.mnav-lang { margin-top: var(--space-5); }
+@media (max-width: 22rem) { .wm { font-size: var(--text-16); } .hd-k { padding: 0 .375rem; } .mbtn { padding: 0 .5rem; gap: .375rem; } }
+@keyframes mnavFade { from { opacity: 0; } }
+@keyframes mnavRise { from { opacity: 0; transform: translateY(calc(var(--rise) * -1)); } }
+@media (prefers-reduced-motion: reduce) { .mnav, .mnav-dim { animation: none; } }
+@media (min-width: 901px) {
+  .hd-k, .mbtn, .mnav, .mnav-dim { display: none !important; }
+  .dnav { display: flex; }
 }
 
-/* ── STAT GRID RESPONSIVE ── */
-@media (min-width: 64rem) {
-  .stat-grid-4 { grid-template-columns: repeat(4, 1fr) !important; }
-}
-
-/* ── INPUT FOCUS ── */
-input:focus, textarea:focus {
+/* ── INPUT FOCUS (dashboard only; the public contact form has its own, see below) ── */
+.ethon input:focus, .ethon textarea:focus {
   border-color: var(--blue-base) !important;
   box-shadow: 0 0 0 3px rgba(14,60,166,.25); /* alpha .08 -> .25 (#151) */
 }
 
 /* ── CONTACT FORM (#145) ──
-   The source select gets the same focus look as the inputs, and the
-   placeholder meets 4.5:1 (spec v2 c5 S5). Scoped to the contact form so
-   dashboard fields keep their look. */
-.contact-form select:focus {
-  border-color: var(--blue-base) !important;
-  box-shadow: 0 0 0 3px rgba(14,60,166,.25);
-}
-.contact-form ::placeholder { color: var(--n-60); opacity: 1; }
+   Field, focus and placeholder styles: see "CONTACT FORM FIELDS" (PR 6) below. */
 
-/* «Wer ich bin» box on /automation (#188): its left side sits on the frame
-   line, so it draws no left border; below about 44rem it spans the full
-   width and drops the right border too. */
-.about-mini-box {
-  border-top: 1px solid rgba(14,60,166,.12);
-  border-right: 1px solid rgba(14,60,166,.12);
-  border-bottom: 1px solid rgba(14,60,166,.12);
-}
-@media (max-width: 43.99rem) {
-  .about-mini-box { border-right: 0; }
-}
+/* «Wer ich bin» list on /automation (#188, PR 11b): a ruled block on the one left
+   edge, no tinted box. */
+.about-mini-box { max-width: 40rem; padding-top: var(--space-3); border-top: 1px solid var(--hairline-strong); }
 
-/* Contact columns: form | direct links (#175, #188). Inset by --card-px on both
-   sides so the inputs clear the frame line; stacked below 40rem with one
-   hairline between the blocks. */
-.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.contact-col-form { padding: 3rem var(--card-px); border-right: 1px solid rgba(162,167,176,.22); }
-.contact-col-direct { padding: 3rem var(--card-px); }
+/* /automation example and prices (redesign PR 11b): the draft is a FieldList, the
+   lines a person must check are highlighter marks, disclosures are text toggles
+   with a plain + / × (no rotating arrows). */
+.ax-sheet .fr { padding: 8px 0 10px; border-top: 1px solid var(--hairline-strong); }
+.ax-sheet .fr:first-child { border-top: 0; }
+.ax-line { display: block; margin-bottom: 2px; }
+.ax-check { display: block; width: fit-content; margin: 4px 0; padding: 0 .2em; font-size: var(--text-14); line-height: 1.4; background: var(--mark-ask); color: var(--text-1); }
+.ax-sum { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--tap); border-top: 1px solid var(--hairline-strong); font-size: var(--text-14); color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; list-style: none; position: relative; padding-right: 1.75rem; }
+.cell .ax-sum:focus-visible { outline-offset: 2px; }
+.ax-sum::-webkit-details-marker { display: none; }
+.ax-sum::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: var(--text-20); line-height: 1; }
+details[open] > .ax-sum::after { content: "×"; }
+/* Stacked pricing steps (one column) get a hairline between them. */
+@media (max-width: 29.99rem) { .ax-steps > li + li { border-top: 1px solid var(--hairline-strong); } }
+
+/* Contact columns: form | direct links (#175, #188). The outer sides sit on the
+   one left/right edge, the --gutter sits on either side of the seam; stacked
+   below 40rem with one hairline between the blocks. */
+.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline-strong); }
+.contact-col-form { padding: 3rem var(--gutter) 3rem 0; border-right: 1px solid var(--hairline-strong); }
+.contact-col-direct { padding: 3rem 0 3rem var(--gutter); }
 @media (max-width: 39.99rem) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-col-form { border-right: 0; }
-  .contact-col-direct { border-top: 1px solid rgba(162,167,176,.22); }
+  .contact-grid { grid-template-columns: 1fr; border-top: 0; }
+  .contact-col-form { border-right: 0; padding-inline: 0; }
+  .contact-col-direct { padding-inline: 0; border-top: 1px solid var(--hairline-strong); }
 }
 
-/* ── FOCUS RING (#151) ──
-   Global keyboard focus ring; white on dark surfaces (.on-dark). */
-:focus-visible { outline: 2px solid var(--blue-base); outline-offset: 2px; }
+/* ── FOCUS RING (#151, redesign PR 8) ──
+   Public keyboard focus ring in --text-1, like `.btn:focus-visible`; the dashboard
+   (`.ethon`) keeps --blue-base; white on dark surfaces (.on-dark). */
+:focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; }
+.ethon :focus-visible { outline-color: var(--blue-base); }
 .on-dark :focus-visible { outline-color: var(--white); }
 
 /* ── LINK HOVER HELPER ── */
@@ -192,23 +294,78 @@ a[href] { transition: opacity var(--dur-fast) var(--ease); }
 a[href]:hover { opacity: .85; }
 a.btn:hover { opacity: 1; }
 
-/* ── BUTTON HOVER (#151) ──
-   Btn.tsx colours are inline styles, so the hover needs !important; the
-   selectors exclude disabled buttons. Must stay after the link rules. */
-.btn[data-variant="dark"]:not(:disabled):hover { background-color: var(--n-80) !important; border-color: var(--n-80) !important; }
-.btn[data-variant="outline"]:not(:disabled):hover { background-color: var(--blue-wash) !important; }
-.btn[data-variant="default"]:not(:disabled):hover { background-color: var(--white) !important; }
-/* CTA strip primary on dark (#167): the inline white needs !important, as above. */
-.cta-primary:hover { background-color: var(--n-20) !important; border-color: var(--n-20) !important; }
+/* ── BUTTON (redesign PR 2) ──
+   Btn.tsx only sets `data-variant` / `data-size`. Transitions touch colour,
+   background, border and transform only. Must stay after the link rules. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* `a[href]` above sets an opacity transition; the button list wins here. */
+.btn,
+a[href].btn {
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+.btn[data-size="small"] { min-height: 40px; padding: 0 .875rem; font-size: 15px; }
+/* A 40 px button keeps a 44 px tap area. */
+.btn[data-size="small"]::after { content: ""; position: absolute; inset: -2px 0; }
+.btn:not(:disabled):active { transform: scale(var(--press-scale)); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .btn:not(:disabled):active { transform: none; } }
+.btn:focus-visible { outline: 2px solid var(--text-1); outline-offset: 3px; }
+.btn[data-variant="primary"] { background: var(--button-primary); border-color: var(--button-primary); color: #fff; }
+.btn[data-variant="primary"]:not(:disabled):hover { background: var(--button-primary-hover); border-color: var(--button-primary-hover); }
+.btn[data-variant="secondary"] { background: transparent; border-color: var(--text-1); color: var(--text-1); }
+.btn[data-variant="secondary"]:not(:disabled):hover { background: var(--surface-raised); }
+.btn[data-variant="inverse"] { background: var(--surface-card); border-color: var(--surface-card); color: var(--text-1); }
+.btn[data-variant="inverse"]:not(:disabled):hover { background: var(--surface-raised); border-color: var(--surface-raised); }
+/* On the dark band the outline button turns white. */
+.on-dark .btn:focus-visible { outline-color: #fff; }
+.on-dark .btn[data-variant="secondary"] { border-color: rgb(255 255 255 / .5); color: #fff; }
+.on-dark .btn[data-variant="secondary"]:not(:disabled):hover { background: rgb(255 255 255 / .12); border-color: #fff; }
 
-/* ── HOVER CARD ──
-   Prototype teaser/project cards were <div onClick> with an inline
-   onMouseEnter/Leave background swap. We render them as locale-aware
-   <Link> (server component, no client JS) and reproduce that exact
-   behaviour with CSS. Opt out of the global link opacity hover so the
-   whole card does not dim (the prototype only changed the background). */
-a.hover-card { display: block; text-decoration: none; color: inherit; transition: background-color .2s var(--ease); }
-a.hover-card:hover { opacity: 1; background: var(--n-10); }
+/* Visually hidden text for screen readers (e.g. the new-tab cue on links). */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ── TEXT LINK (redesign PR 2) ──
+   Underlined 1px, offset .22em, brick ink; `.text-link-block` is the
+   standalone variant with a 44 px tap height. */
+.text-link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+/* `a[href]` above sets an opacity transition and hover; these win here. */
+.text-link,
+a[href].text-link { transition: color var(--dur-fast) var(--ease); }
+.text-link:hover,
+a[href].text-link:hover { color: var(--accent); opacity: 1; }
+.text-link-block { display: inline-flex; align-items: center; min-height: var(--tap); }
+.on-dark .text-link { color: var(--on-band-1); }
+.on-dark .text-link:hover,
+.on-dark a[href].text-link:hover { color: var(--on-band-2); }
 
 /* ── WOW TILES (/automation hero, #145) ──
    Native <details> tiles (WowTiles.tsx). Base state = final state: motion
@@ -221,10 +378,60 @@ a.hover-card:hover { opacity: 1; background: var(--n-10); }
 .wow[open] .wow-when-open { display: inline; }
 .wow[open] .wow-when-closed { display: none; }
 .wow > summary:focus-visible,
-.wow a:focus-visible { outline: 2px solid var(--blue-base); outline-offset: 2px; }
+.wow a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wow[open] .wow-step { animation: wow-in .45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 110ms) both; }
 .wow[open] .wow-bar { transform-origin: bottom; animation: wow-bar .45s ease-in-out calc(var(--b, 0) * 70ms) 3 alternate; }
 .wow[open] .wow-line path { stroke-dasharray: 1; animation: wow-draw .7s ease-out .15s both; }
+/* WOW TILES as «Formular» sheets (redesign PR 7b): 1px ink border, --radius, rows from
+   FieldList/FieldRow (hairlines), highlighter marks instead of coloured edges, sentence
+   case, no mono. The own tile differs by its accent tag, not by colour. */
+.wt { background: var(--surface-card); border: 1px solid var(--rule); border-radius: var(--radius); }
+.wt-sum { display: block; padding: 14px 16px; }
+.wt-title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-18); line-height: 1.3; font-weight: 500; color: var(--text-1); }
+.wt-body { display: block; margin: var(--space-1) 0 10px; font-size: var(--text-16); line-height: 1.45; color: var(--text-2); }
+.wt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--tap); }
+.wt-toggle { padding: 10px 0; font-size: var(--text-14); color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; white-space: nowrap; }
+.wt-panel { padding: 0 16px 8px; border-top: 1px solid var(--hairline-strong); }
+.wt-ptag { margin: 10px 0; }
+.wt-speech { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 6px; font-size: var(--text-13); line-height: 1rem; color: var(--text-3); }
+.wt-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.wt-bars > span { display: block; width: 2px; background: var(--text-2); }
+.wt-spoken { margin: 0; font-size: var(--text-16); line-height: 1.5; color: var(--text-1); }
+.wt-div { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: var(--text-14); line-height: 1.4; color: var(--text-2); }
+.wt-sheet { margin-top: var(--space-1); }
+.wt-sheet .fr { padding: 8px 0 10px; border-top: 1px solid var(--hairline-strong); }
+.wt-sheet .fr:first-child { border-top: 0; }
+.wt-note { margin: 8px 0 0; font-size: var(--text-14); line-height: 1.5; color: var(--text-3); max-width: 68ch; }
+.wt-close { margin: 8px 0 0; font-size: var(--text-16); line-height: 1.45; font-weight: 500; color: var(--text-1); }
+.wt-mail { padding: 10px 14px 12px; background: var(--surface-page); border: 1px solid var(--hairline-strong); border-radius: var(--radius); }
+.wt-mail-from { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-14); line-height: 1.4; color: var(--text-2); }
+.wt-mail-subject { margin: 2px 0 0; font-size: var(--text-16); line-height: 1.4; font-weight: 500; color: var(--text-1); }
+.wt-tab { width: 100%; margin-top: 2px; border-collapse: collapse; font-size: var(--text-14); line-height: 1.35; }
+.wt-tab th, .wt-tab td { vertical-align: top; }
+.wt-tab th { padding: 6px 8px 6px 0; font-size: var(--text-13); line-height: 1rem; font-weight: 400; color: var(--text-3); text-align: left; }
+.wt-tab tbody th, .wt-tab td { padding: 5px 8px 5px 0; border-top: 1px dotted var(--hairline-strong); font-size: var(--text-14); color: var(--text-1); font-variant-numeric: tabular-nums; }
+.wt-tab tbody th { font-weight: 400; }
+.wt-tab td:last-child { padding-right: 0; color: var(--text-3); }
+/* Narrow phones: each position becomes item line, then quantity and price side by side
+   (three columns do not fit 320 px); the header row stays for screen readers only. */
+@media (max-width: 24rem) {
+  .wt-panel { padding-left: 12px; padding-right: 12px; }
+  .wt-tab, .wt-tab tbody { display: block; }
+  /* same declarations as .sr-only (it cannot be a shared selector: only below 24rem) */
+  .wt-tab thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .wt-tab tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-2); padding: 7px 0; border-top: 1px dotted var(--hairline-strong); }
+  .wt-tab tbody th, .wt-tab tbody td { padding: 0; border: 0; }
+  .wt-tab tbody th { grid-column: 1 / -1; }
+}
+.wt-src { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.wt-card { padding: 10px 14px; background: var(--surface-page); border: 1px solid var(--rule); border-radius: var(--radius); }
+.wt-card-h { display: flex; justify-content: space-between; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: var(--text-13); line-height: 1rem; color: var(--text-3); }
+.wt-greet { margin: 0 0 var(--space-1); font-size: var(--text-16); font-weight: 500; color: var(--text-1); }
+.wt-items { list-style: none; margin: 0; padding: 0; }
+.wt-items li { padding: 6px 0; border-top: 1px solid var(--hairline-strong); font-size: var(--text-16); line-height: 1.45; color: var(--text-2); }
+.wt-items b { font-weight: 500; color: var(--text-1); }
+.wt-card-close { padding-top: 8px; border-top: 1px solid var(--hairline-strong); margin-top: 0; }
+.wt-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: var(--space-1) 0 0; }
 @keyframes wow-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes wow-bar { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
 @keyframes wow-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -233,8 +440,8 @@ a.hover-card:hover { opacity: 1; background: var(--n-10); }
 }
 
 /* ── AUTOMATION STICKY CTA (phones, #145) ──
-   StickyCta.tsx toggles `hidden`; this block sets the look (a twin of the
-   header) and keeps the bar off wider screens. No transition. */
+   StickyCta.tsx toggles `hidden`; this block sets the look (page surface at 94%,
+   hairline on top) and keeps the bar off wider screens. No transition. */
 .sticky-cta {
   position: fixed;
   inset: auto 0 0;
@@ -243,30 +450,121 @@ a.hover-card:hover { opacity: 1; background: var(--n-10); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: .625rem 1.75rem calc(.625rem + env(safe-area-inset-bottom));
-  background: rgba(250,250,255,.92);
+  padding: .625rem var(--gutter) calc(.625rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface-page) 94%, transparent);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(162,167,176,.22);
+  border-top: 1px solid var(--hairline-strong);
 }
 .sticky-cta[hidden] { display: none; }
-/* #167: placed after the base rule so the 16px inset wins the cascade. */
-@media (max-width: 39.99rem) { .sticky-cta { padding-inline: 1rem; } }
 .sticky-cta-micro {
   display: flex;
   flex-direction: column;
-  font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--text-13);
   line-height: 1.4;
-  color: var(--n-70);
+  color: var(--text-2);
 }
 @media (min-width: 821px) { .sticky-cta { display: none; } }
-/* #167: CTA strip actions: centred row, stacked full-width buttons on phones. */
-.cta-actions { align-items: center; }
-@media (max-width: 39.99rem) {
-  .cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
-  .cta-actions > a:not(.cta-text) { justify-content: center; }
-  .cta-actions > .cta-text { align-self: flex-start; }
+/* ── HOME AREAS DIRECTORY AND CLOSING BAND (redesign PR 10) ──
+   Ruled rows, the offer largest; the row link says where it leads, no arrow.
+   Band: one flat forest field per page, text white / --on-band-2. */
+.dir-wrap { padding-bottom: var(--section-y); }
+.dir-head { padding-top: var(--space-3); border-top: 2px solid var(--rule); font-size: var(--text-h2); font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); line-height: 1.05; color: var(--text-1); }
+.dir-rows { margin-top: var(--space-4); }
+.dir-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--hairline-strong); color: var(--text-1); }
+.dir-head + .dir-rows > .dir-row:first-child { border-top: 0; } /* the 2px head rule already separates */
+.dir-title { font-size: 1.5rem; font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); line-height: 1.1; }
+/* The title link covers the whole row (tap area); its name is the title, the destination label is its description. */
+.dir-title a { color: inherit; text-decoration: none; }
+.dir-title a::after { content: ""; position: absolute; inset: 0; }
+.dir-title a:hover { opacity: 1; }
+/* Keyboard focus frames the whole row; the link's own ring is dropped then. */
+@supports selector(:has(a:focus-visible)) {
+  .dir-row:has(a:focus-visible) { outline: 2px solid var(--text-1); outline-offset: 2px; }
+  .dir-title a:focus-visible { outline: none; }
+}
+.dir-text { max-width: 60ch; font-size: var(--text-16); line-height: 1.45; color: var(--text-2); }
+.dir-go { margin-top: var(--space-1); justify-self: start; font-weight: 500; color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.dir-row:hover .dir-go { color: var(--accent); }
+.dir-row-main .dir-title { font-size: 2.125rem; }
+.dir-row-main .dir-text { font-size: var(--text-18); color: var(--text-1); }
+@media (min-width: 64rem) {
+  .dir-rows { margin-top: var(--space-6); }
+  .dir-row { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr); column-gap: var(--space-6); align-items: baseline; padding: var(--space-5) 0; }
+  .dir-go { justify-self: end; }
+  .dir-row-main .dir-title { font-size: 2.75rem; }
+}
+/* ── INNER PAGES (redesign PR 11a) ──
+   /about, /it, /rowing, /projects and /projects/[slug]: sentence-case labels in
+   --text-3, ruled rows instead of boxed cards, one left edge, no mono, no italics.
+   .sl = section label under a 2px ink rule; .pg-sec = section spacing. */
+.sl { font-weight: 400; padding-top: var(--space-3); border-top: 2px solid var(--rule); font-size: var(--text-14); line-height: 1.4; color: var(--text-3); }
+.pg-sec { padding: var(--section-y) 0 0; }
+.pg-text { font-size: var(--text-16); line-height: 1.6; color: var(--text-2); }
+.pg-acts { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--section-y) 0; }
+/* About: bio, facts and the timeline (year column, tabular figures). */
+.ab-bio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-8); padding: var(--space-12) 0; border-bottom: 1px solid var(--hairline-strong); }
+.ab-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); border-bottom: 1px solid var(--hairline-strong); }
+.ab-fact { padding-block: var(--space-8); border-right: 1px solid var(--hairline-strong); }
+.ab-fact b { display: block; font-size: var(--text-h3); font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); font-variant-numeric: tabular-nums; line-height: 1; color: var(--text-1); }
+.ab-fact span { display: block; margin-top: var(--space-2); font-size: var(--text-14); line-height: 1.4; color: var(--text-2); }
+.tl { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--hairline-strong); }
+.tl-y { font-size: var(--text-16); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.tl-t { display: grid; gap: var(--space-1); font-size: var(--text-16); line-height: 1.4; color: var(--text-2); }
+.pg-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+/* Experience rows (/it, /rowing): a ruled row per entry, title in heading width. */
+.xc { padding: var(--space-8) 0 var(--space-10); border-bottom: 1px solid var(--hairline-strong); }
+.xc-title { font-size: var(--text-h3); font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); line-height: 1.1; color: var(--text-1); }
+.xc-org { margin-top: var(--space-1); font-size: var(--text-14); line-height: 1.4; color: var(--text-2); }
+.xc-org span { display: block; color: var(--text-3); }
+.xc-text { max-width: 60ch; margin-top: var(--space-4); font-size: var(--text-16); line-height: 1.55; color: var(--text-2); }
+.xc-list { list-style: none; max-width: 60ch; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.xc-list li { padding-left: var(--space-4); position: relative; font-size: var(--text-16); line-height: 1.45; color: var(--text-2); }
+.xc-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 4px; height: 4px; background: var(--text-3); }
+.xc-quote { max-width: 60ch; margin: var(--space-4) 0 0; font-size: var(--text-16); line-height: 1.55; font-style: normal; color: var(--text-1); }
+/* Tech stack (/it): categories as form fields in a flowing grid. */
+.ts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); column-gap: var(--space-4); margin-top: var(--space-4); }
+.ts .fr { padding: var(--space-3) 0 var(--space-4); border-top: 1px solid var(--hairline-strong); }
+.ts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+/* Projects list: directory rows (PR 10) with status, tags and the Details line. */
+.pj-list { margin-top: 0; }
+.pj-body { display: grid; gap: var(--space-3); }
+.pj-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.pj-side { display: grid; gap: var(--space-1); justify-items: start; }
+.pj-all { padding-top: var(--space-4); border-top: 1px solid var(--hairline-strong); }
+@media (min-width: 64rem) { .pj-side { justify-items: end; } }
+/* Project page: back link row and the homelab sections. */
+.pj-crumb { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline-strong); font-size: var(--text-14); color: var(--text-3); }
+.ph-status { margin-top: var(--space-3); }
+.pj-sec { padding: var(--space-12) 0; }
+.pj-sec:has(+ .pg-acts) { padding-bottom: 0; }
+.lh-lead { max-width: 62ch; margin: var(--space-3) 0 var(--space-8); font-size: var(--text-16); line-height: 1.55; color: var(--text-2); }
+.lh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 30%)), 1fr)); border-top: 1px solid var(--hairline-strong); }
+.lh-item { display: flex; flex-direction: column; gap: var(--space-3); padding-block: var(--space-6); border-right: 1px solid var(--hairline-strong); border-bottom: 1px solid var(--hairline-strong); }
+.lh-item h3 { font-size: var(--text-18); font-weight: 500; line-height: 1.3; color: var(--text-1); }
+.lh-item p { font-size: var(--text-16); line-height: 1.55; color: var(--text-2); }
+.lh-repos { display: flex; flex-wrap: wrap; column-gap: var(--space-4); margin-top: auto; }
+.lh-note { margin-top: var(--space-6); max-width: 68ch; font-size: var(--text-14); line-height: 1.55; color: var(--text-3); }
+.lh-sum { margin: 0 0 var(--space-4); font-size: var(--text-18); font-weight: 500; color: var(--text-1); }
+.lh-live { list-style: none; margin: 0; padding: 0; }
+.lh-live li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--hairline-strong); }
+.lh-live b { display: block; font-size: var(--text-16); font-weight: 500; color: var(--text-1); }
+.lh-live span.lh-d { display: block; font-size: var(--text-14); line-height: 1.5; color: var(--text-2); }
+.lh-up { font-size: var(--text-14); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.band { padding: var(--space-8) 0; background: var(--band); color: var(--on-band-1); }
+.band-in { display: grid; gap: var(--space-6); }
+.band-title { font-size: 2rem; font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); line-height: 1.05; color: var(--on-band-1); }
+.band-text { max-width: 56ch; margin-top: var(--space-2); font-size: var(--text-17); line-height: 1.45; color: var(--on-band-2); }
+.band-acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.band-side { display: grid; gap: var(--space-2); justify-items: stretch; }
+@media (max-width: 39.99rem) { .band-acts { flex-direction: column; align-items: stretch; } }
+@media (min-width: 64rem) {
+  .band { padding: var(--space-12) 0; }
+  .band-in { padding-inline: var(--gutter); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-16); align-items: end; }
+  .band-title { font-size: 2.75rem; }
+  .band-acts { justify-content: flex-end; }
+  .band-side { justify-items: end; }
 }
 /* Below 360 px the micro text and the button do not fit side by side; the
    button keeps its right gutter and the microline under the hero button
@@ -278,31 +576,30 @@ a.hover-card:hover { opacity: 1; background: var(--n-10); }
   html:has(.sticky-cta[data-visible="true"]) { scroll-padding-bottom: 5.5rem; }
 }
 
-/* ── CONSENT BAR (WA-2a #153; dark until WA-6) ──
-   ConsentBar.tsx. The page surface (--n-10) at the bottom with the header's
-   hairline, the page's `.border-x` grid running through it. No shadow, no
-   radius, no motion. Only existing tokens. z-index between the /automation sticky CTA (90) and the
+/* ── CONSENT BAR (WA-2a #153; redesign PR 11c) ──
+   ConsentBar.tsx. A raised surface at the bottom with a hairline on top, the
+   page's `.border-x` grid running through it. No shadow, no radius, no motion.
+   z-index between the /automation sticky CTA (90) and the
    header (100), so the mobile menu still covers it. */
 .consent-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 95;
-  /* Solid --n-10, not the header's 92 % glass: over the dark footer (where a
-     reopened bar always sits) the glass turned grey and pushed the
-     current-choice label below 4.5:1 (review of #159, F2). */
-  background: var(--n-10);
-  border-top: 1px solid rgba(162,167,176,.22);
+  /* Solid, not glass: whatever the bar covers (a reopened
+     bar sits over the footer) must not shine through and lower the contrast of
+     the current-choice label (review of #159, F2). */
+  background: var(--surface-raised);
+  border-top: 1px solid var(--hairline-strong);
 }
 .consent-bar:focus { outline: none; }
-.consent-bar:focus-visible { outline: 2px solid var(--blue-base); outline-offset: -2px; }
+.consent-bar:focus-visible { outline: 2px solid var(--text-1); outline-offset: -2px; }
 .consent-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  /* Padding inside the grid container, so its hairlines run the full height
-     of the bar; 2rem gutter as in the content sections. */
-  padding: 1rem 2rem calc(1rem + env(safe-area-inset-bottom));
+  /* Block padding only: the container supplies the --gutter side padding. */
+  padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom));
 }
 .consent-text {
   max-width: 72ch;
@@ -311,21 +608,18 @@ a.hover-card:hover { opacity: 1; background: var(--n-10); }
   gap: .375rem;
   font-size: .8125rem;
   line-height: 1.55;
-  color: var(--n-80);
+  color: var(--text-2);
 }
-.consent-text strong { font-weight: 500; color: var(--n-100); }
-.consent-text a { color: var(--blue-base); text-decoration: underline; text-underline-offset: 2px; }
+.consent-text strong { font-weight: 500; color: var(--text-1); }
+.consent-text a { color: var(--text-1); text-decoration: underline; text-underline-offset: 2px; }
 .consent-side { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; flex-shrink: 0; }
 .consent-current {
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--n-60);
+  font-size: var(--text-14);
+  color: var(--text-2);
 }
 .consent-actions { display: flex; gap: .75rem; }
 @media (max-width: 820px) {
-  .consent-inner { flex-direction: column; align-items: stretch; gap: .875rem; padding-inline: 1rem; }
+  .consent-inner { flex-direction: column; align-items: stretch; gap: .875rem; }
   .consent-side { align-items: stretch; }
   .consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .consent-actions > .btn { width: 100%; justify-content: center; }
@@ -340,6 +634,108 @@ html:has(#fa-consent-bar) .sticky-cta { display: none; }
 /* Footer "Privacy settings" button: looks like the legal links beside it. */
 .footer-settings { background: none; border: 0; padding: 0; text-align: left; }
 .footer-settings:hover { opacity: .85; }
+
+/* ── FOOTER (redesign PR 4) ──
+   2px ink rule on top, hairlines between groups, every link row 44 px. Phone:
+   two columns, sender and contact span both; from 48rem four columns. */
+.ft { background: var(--surface-page); color: var(--text-1); padding-block: var(--space-6); }
+.ft-in { border-top: 2px solid var(--rule); padding-top: var(--space-3); display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
+.ft-in > div { padding: var(--space-2) 0 var(--space-3); min-width: 0; }
+.ft-send, .ft-contact { grid-column: 1 / -1; border-bottom: 1px solid var(--hairline-strong); }
+.ft-lab { display: block; font-size: var(--text-13); color: var(--text-3); }
+.ft-send b { display: block; font-weight: 500; font-size: var(--text-17); margin-top: 2px; }
+.ft-send span:not(.ft-lab) { display: block; color: var(--text-2); font-size: var(--text-16); }
+.ft ul { list-style: none; margin-top: 2px; }
+.ft li a, .ft li button { display: flex; align-items: center; min-height: var(--tap); font: inherit; font-size: var(--text-16); color: var(--text-1); }
+.ft li a, .ft li button, .ft-bot a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--hairline-strong); }
+.ft li button { cursor: pointer; }
+.ft-settings:not(:has(button)) { display: none; }
+.ft li > span { display: block; color: var(--text-2); font-size: var(--text-14); padding: var(--space-1) 0 var(--space-2); }
+.ft-bot { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); padding-top: var(--space-1); border-top: 1px solid var(--hairline-strong); font-size: var(--text-14); color: var(--text-3); }
+.ft-bot > * { min-height: var(--tap); display: inline-flex; align-items: center; gap: .375rem; }
+.ft-bot a { color: var(--text-3); }
+@media (min-width: 48rem) {
+  .ft-in { grid-template-columns: 1.4fr 1.4fr 1fr 1fr; column-gap: var(--space-8); }
+  .ft-send, .ft-contact { grid-column: auto; border-bottom: 0; }
+  .ft-bot { column-gap: var(--space-8); }
+}
+
+/* ── PAGE HEADER AND SECTION HEAD (redesign PR 8) ──
+   PageHeader.tsx: sentence-case label, h1 in Archivo at display width, lead in
+   --text-2, no hairline (the next section's rule or content separates). Section heads (sectionStyles.ts, `sectionLabel`)
+   use the same tokens under a 2px ink rule. */
+.ph { padding: var(--section-y) 0 var(--space-12); }
+.ph-label { margin-bottom: var(--space-3); font-size: var(--text-14); color: var(--text-3); }
+.ph-title { max-width: 22ch; font-size: var(--text-hero); font-stretch: var(--stretch-display); font-weight: var(--weight-display); line-height: 1; letter-spacing: -.005em; color: var(--text-1); text-wrap: balance; }
+.ph-sub { margin-top: var(--space-5); max-width: 58ch; font-size: var(--text-18); line-height: 1.45; color: var(--text-2); text-wrap: balance; }
+@media (min-width: 40rem) { .ph-sub { font-size: var(--text-20); } }
+
+/* ── FORM ROW AND FORM HEAD (redesign PR 5) ──
+   FieldRow: field name above its value. FieldHead: one <dl>, 2px ink rule,
+   hairlines between fields; phone: lead field spans both columns, then two
+   columns (a lone last field spans both); from 64rem one line (lead 1.5fr,
+   --fh-n further fields, the desktop-only aside last). */
+.fl { margin: 0; }
+.fr { min-width: 0; }
+.fr-lab { display: block; font-size: var(--text-13); line-height: 1rem; color: var(--text-3); font-weight: 400; }
+.fr-val { display: block; margin: 2px 0 0; font-size: var(--text-17); line-height: 1.3; font-weight: 500; color: var(--text-1); }
+.fr-sub { display: block; margin: 0; font-size: var(--text-16); line-height: 1.4; color: var(--text-2); }
+.fr-photo { display: grid; grid-template-columns: 3.5rem 1fr; grid-template-rows: auto auto 1fr; column-gap: var(--space-3); align-items: start; }
+.fr-photo > :not(.fh-photo) { grid-column: 2; }
+.fh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fh-photo { position: relative; overflow: hidden; grid-column: 1; grid-row: 1 / span 3; margin: 0; width: 3.5rem; height: 4.375rem; border-radius: 2px; background: var(--surface-raised); }
+.fh { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border-top: 2px solid var(--rule); margin: 0; }
+.fh > .fr { padding: var(--space-2) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--hairline-strong); }
+.fh > .fh-lead { grid-column: 1 / -1; }
+.fh > .fr:nth-child(odd):not(.fh-lead) { border-left: 1px solid var(--hairline-strong); padding-left: var(--space-3); }
+.fh > .fh-desk { display: none; }
+@media (max-width: 63.999rem) {
+  /* a further field alone in its last phone row spans both columns (the aside is hidden here) */
+  .fh:not(.fh-has-aside) > .fr:last-child:nth-child(even):not(.fh-lead),
+  .fh-has-aside > .fr:nth-last-child(2):nth-child(even):not(.fh-lead) { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .fh { grid-template-columns: 1.5fr repeat(var(--fh-n, 1), 1fr); }
+  .fh-solo { grid-template-columns: 1fr; }
+  .fh > .fh-lead { grid-column: auto; }
+  .fr-photo { grid-template-columns: 4rem 1fr; }
+  .fh-photo { width: 4rem; height: 5rem; }
+  .fh > .fh-desk { display: block; }
+  .fh > .fr { padding-right: var(--space-4); }
+  /* (n) matches every position. Both this rule and the phone rule for odd
+     cells are (0,4,0); this one comes later, so it wins. */
+  .fh > .fr:nth-child(n):not(.fh-lead) { border-left: 1px solid var(--hairline-strong); padding-left: var(--space-4); }
+  .fr-val { font-size: var(--text-18); }
+}
+
+/* FieldRow value variant «text» (PR 7): running text at 16px/400, optional meta line before it. */
+.fr-meta { display: block; margin: 2px 0 0; font-size: var(--text-14); line-height: 1.4; color: var(--text-2); }
+.fr-text .fr-val { margin-top: 2px; font-size: var(--text-16); line-height: 1.4; font-weight: 400; }
+
+/* HOME EXAMPLE SHEET (redesign PR 7): label and title under a 2px ink rule, then a card
+   with a 1px ink border; one FieldRow per step, hairlines between, highlighter marks
+   instead of coloured borders. Position list = table, 36px number column, quantity right. */
+.hs { margin: 0; border-top: 2px solid var(--rule); padding-top: var(--space-3); }
+.hs-cap { display: block; }
+.hs-lab { display: block; font-size: var(--text-13); line-height: 1rem; color: var(--text-3); }
+.hs-title { display: block; margin-top: var(--space-1); font-size: var(--text-h3); line-height: 1.05; font-stretch: var(--stretch-heading); font-weight: var(--weight-heading); color: var(--text-1); text-wrap: balance; }
+.hs-sheet { margin-top: 14px; background: var(--surface-card); border: 1px solid var(--rule); border-radius: var(--radius); }
+.hs-sheet .fr, .hs-close { padding: 10px 14px 12px; border-top: 1px solid var(--hairline-strong); }
+.hs-sheet .fr:first-child { border-top: 0; }
+.hs-close { margin: 0; font-size: var(--text-16); line-height: 1.45; font-weight: 500; color: var(--text-1); }
+.hs mark,
+.wt-panel mark { background: var(--mark-ask); color: inherit; padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hs mark.hs-see,
+.wt-panel mark.hs-see { background: var(--mark-source); }
+.hs-pos { width: 100%; margin-top: 2px; border-collapse: collapse; font-size: var(--text-16); line-height: 1.35; }
+.hs-pos th { padding: 6px 0; font-size: var(--text-13); line-height: 1rem; font-weight: 400; color: var(--text-3); text-align: left; }
+.hs-pos td { padding: 7px 0; vertical-align: top; border-top: 1px dotted var(--hairline-strong); }
+.hs-pos th:first-child, .hs-pos td:first-child { width: 36px; padding-right: var(--space-1); }
+.hs-pos td:first-child, .hs-pos td:last-child { font-size: var(--text-14); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.hs-pos th:last-child, .hs-pos td:last-child { width: 7rem; padding-left: var(--space-3); text-align: right; }
+@media (min-width: 24rem) { .hs-pos th:last-child, .hs-pos td:last-child { width: auto; white-space: nowrap; } }
+.hs-price { margin: var(--space-1) 0 0; font-size: var(--text-14); line-height: 1.4; color: var(--text-3); }
+.hs-ask { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: var(--space-1); justify-items: start; }
 
 /* /dashboard/analytics pages table: the same rows as cards on phones (WA-4b #156). */
 .wa-pages-cards { display: none; }
@@ -401,3 +797,49 @@ html:has(#fa-consent-bar) .sticky-cta { display: none; }
 @media (max-width: 63.99rem) {
   .svc-day { height: 28px; }
 }
+
+/* ── TAG, STATUS LED, CONTACT FORM FIELDS (redesign PR 6) ──
+   Tag.tsx and StatusDot.tsx only set classes and `data-*`. Public pages get the
+   redesign look; the dashboard (wrapped in `.ethon` by dashboard/layout.tsx)
+   keeps its ETHON look, so the legacy values stay below under `.ethon`. */
+.tag { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius); background: var(--surface-raised); color: var(--text-2); font-size: var(--text-14); line-height: 1.4; white-space: nowrap; }
+.tag[data-emph] { background: var(--accent-wash); color: var(--accent-ink); }
+.ethon .tag { display: inline; padding: .25rem .5rem; border: 1px solid rgba(162,167,176,.3); border-radius: 2px; background: var(--n-10); color: var(--n-60); font-family: var(--mono); font-size: var(--fs-12); line-height: inherit; }
+.ethon .tag[data-emph] { border-color: rgba(14,60,166,.2); background: var(--blue-wash); color: var(--blue-base); }
+
+/* Square 8 px LED, static: nothing on the site is live-polled at LED level. */
+.led { display: inline-block; width: 8px; height: 8px; flex-shrink: 0; background: var(--field-border); }
+.led[data-status="online"] { background: var(--positive-led); }
+.led[data-status="wip"] { background: var(--warning-led); }
+.led[data-status="offline"] { background: var(--negative-led); }
+.led-label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.led-text { font-size: var(--text-14); color: var(--text-3); white-space: nowrap; }
+.led-text[data-status="online"] { color: var(--positive); }
+.led-text[data-status="wip"] { color: var(--warning); }
+.led-text[data-status="offline"] { color: var(--negative); }
+.ethon .led { background: var(--status-unknown); }
+.ethon .led[data-status="online"] { background: var(--status-online); }
+.ethon .led[data-status="wip"] { background: var(--status-wip); }
+.ethon .led[data-status="repo"] { background: var(--status-repo); }
+.ethon .led[data-status="offline"] { background: var(--status-offline); }
+.ethon .led-text { font-family: var(--mono); letter-spacing: 0; font-size: var(--fs-12); color: var(--n-60); }
+.ethon .led-text[data-status="online"] { color: var(--status-online-ink); }
+.ethon .led-text[data-status="wip"] { color: var(--status-wip-ink); }
+.ethon .led-text[data-status="offline"] { color: var(--status-offline-ink); }
+
+/* Dashboard icons keep the thinner ETHON stroke (Icon.tsx draws 1.5). */
+.ethon .ic * { stroke-width: 1.2; }
+
+/* Contact form fields: 48 px, 16 px text, 3:1 border, 2px accent focus ring,
+   negative-token error state. Replaces the shared blue focus look for this form
+   (the `.ethon input:focus` rule serves the dashboard only). */
+.cf-input { width: 100%; min-width: 0; min-height: 48px; padding: .75rem 1rem; border: 1px solid var(--field-border); border-radius: var(--radius); background: var(--surface-card); font-family: var(--font-sans); font-size: var(--text-16); line-height: 1.4; color: var(--text-1); }
+.contact-form .cf-input:focus { border-color: var(--accent) !important; box-shadow: none; }
+.contact-form .cf-input:focus-visible,
+.contact-form :is(input[type="radio"], input[type="checkbox"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.contact-form .cf-input[aria-invalid="true"] { border-color: var(--negative); }
+.contact-form .cf-input[aria-invalid="true"]:focus { border-color: var(--negative) !important; }
+.contact-form .cf-input[aria-invalid="true"]:focus-visible { outline-color: var(--negative); }
+.contact-form ::placeholder { color: var(--text-3); opacity: 1; }
+.contact-error { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-16); line-height: 1.5; color: var(--negative); }
+.contact-error svg { margin-top: .2em; }

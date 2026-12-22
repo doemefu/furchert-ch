@@ -333,13 +333,20 @@ The image is built by CI and rolled out by Flux; there is no manual `kubectl app
    both `linux/amd64` and `linux/arm64` (#48).
    The node base image is `node:<tag>@sha256:<digest>` from Docker Hub (tag and
    digest bumped by Dependabot's `docker` ecosystem; bump `node-version` in
-   `ci.yml`/`build.yml` with it). The build job's BuildKit builder pulls
+   `ci.yml`/`build.yml` and `.nvmrc` with it). The build job's BuildKit builder pulls
    docker.io content through Google's Docker Hub mirror `mirror.gcr.io` and
    falls back to docker.io (`buildkitd-config-inline` in `build.yml`; #118) —
    anonymous ECR Public and Docker Hub pulls from shared runners hit `429`.
    PRs build and smoke-test the amd64 image with the same mirror (`ci.yml`
    job `image`, never pushed).
-   The `build` and `merge` jobs push only on a `push` event to
+   A push whose commits since the last successful push run change only root `*.md`
+   files, `docs/`, `.claude/`, `k8s/`, `LICENSE`, issue templates, `dependabot.yml`
+   or the CI and CodeQL workflows runs `verify` but builds no image, so nothing
+   restarts (job `changes`, `.github/scripts/image_build_needed.py`, #245). To
+   force a build, start a new run on `main`: `gh workflow run build.yml --ref main`.
+   Do not re-run an old run: it ships its old code under the newest tag, and a
+   later docs-only push does not repair that.
+   The `build` and `merge` jobs push only for a `push` event or a manual run on
    `refs/heads/main` (job-level guard). Every action is pinned by full commit SHA
    (`ci.yml` job `pin-check` fails on anything else; Dependabot bumps actions
    only after a 7-day cooldown), and every `setup-buildx-action` step runs a
@@ -500,7 +507,7 @@ If any of the three is missing headers, see Troubleshooting below.
   `[metrics] Prometheus unavailable: <reason>` and
   `[metrics] Prometheus queries failed: <group> (<Name>: <message>|empty result), …`
   (terse, URLs redacted, no PromQL). Rows missing entirely: the workload is
-  outside `apps`/`homeassistant` or on the exclude list in
+  outside `apps` or on the exclude list in
   `src/data/service-health.ts`.
 - **"Build and Push" run hangs** — historical (QEMU removed by #48). Root-caused
   2026-09-04 (issue #41): the confirmed multi-hour hangs (run 33155146183,
@@ -524,8 +531,8 @@ If any of the three is missing headers, see Troubleshooting below.
   still `in_progress` well past those guards after it actually started
   running (not merely queued), cancel it manually:
   `gh run list --workflow "Build and Push" --limit 3`, then
-  `gh run cancel <id>` — the next `main` push (or a manual re-run) rebuilds
-  cleanly and Flux image automation picks up the new `main-<ts>` tag.
+  `gh run cancel <id>` — the next `main` push (or a manual run, see "Deploy
+  procedure") rebuilds cleanly and Flux image automation picks up the new `main-<ts>` tag.
 - **A platform build (`build (linux/arm64)` or `build (linux/amd64)`) is
   queued for long or fails** — no tag is published (`merge` needs both legs),
   so Flux keeps running the previous `main-<ts>` image. Any leg that pushed

@@ -108,9 +108,11 @@ Consumed by `/[locale]/dashboard/auth` (ADMIN only). Contract:
 Error handling — nothing is ever fabricated: `401` → "sign in again";
 `403` → "ADMIN role required"; `404` on the user list → "not available yet"
 (auth-service without #115), on a mutation → "not found"; `400` shows
-auth-service's `error` message and per-field `details`; `409` (duplicate
-device client) → "already exists"; network/`5xx` → "auth-service
-unavailable"; a body that does not match the shapes above → "unexpected
+auth-service's `error` message and per-field `details`; a taken or reserved
+username, e-mail or client id (`400` or `409` with `details` of `already in
+use`, `already exists` or `not available`) → that field is marked and names the
+reason; any other `409` → "already exists";
+network/`5xx` → "auth-service unavailable"; a body that does not match the shapes above → "unexpected
 response". Sessions & tokens and the audit log have no auth-service API and
 render labelled "not available" placeholders. SSO/OIDC clients are defined in
 auth-service's `application.yaml` and are not manageable here.
@@ -124,13 +126,13 @@ sections "REST Endpoints" and "Schedules" (device-service has no `INTERFACES.md`
 | Setting | Value |
 |---------|-------|
 | Env | `DEVICE_SERVICE_URL` (default `http://device-service.apps.svc.cluster.local:8081`); `src/deviceadmin.env.ts`. Outside production every call is skipped unless it is set ("not configured" state) |
-| Auth | `Authorization: Bearer <admin's access token>` — the same user token as §2 "auth-service" (`src/lib/authadmin/accessToken.ts`, refreshed in memory). device-service accepts it: auth-service issuer, `role` claim, no `azp` |
-| Gating | Page: session → `role === 'ADMIN'` → usable access token. Every Server Action (`dashboard/devices/actions.ts`) repeats the session + ADMIN + token checks, validates ids and fields before any URL is built, then calls device-service; device-service enforces `role=ADMIN` again for control and every schedule write |
+| Auth | `Authorization: Bearer <admin's access token>` — the same user token as §2 "auth-service" (`src/lib/authadmin/accessToken.ts`, refreshed in memory). device-service requires the auth-service issuer, no `azp` (ID tokens are rejected), a token audience (`aud`) that includes `furchert-ch`, and `role=ADMIN` for every `/devices/**` and `/schedules/**` call, reads and writes alike, and for STOMP CONNECT (doemefu/homelab-device-service#124). furchert-ch's user access token already carries `aud=["furchert-ch"]`, so it passes as is; furchert-ch's own `client_credentials` token has no role and is refused (`403`) |
+| Gating | Page: session → `role === 'ADMIN'` → usable access token. Every Server Action (`dashboard/devices/actions.ts`) repeats the session + ADMIN + token checks, validates ids and fields before any URL is built, then calls device-service; device-service enforces `role=ADMIN` again on every call, reads included |
 | Control | Enabled only for devices whose last message is under 10 minutes old (`src/lib/deviceadmin/fields.ts`): commands are published with QoS 1 but not retained, so an offline device would never get them while the API still answers `200`. Success is shown as "sent", not "done" |
 | Schedules | A schedule publishes to `terraGeneral/{field}/schedule`, which every terrarium receives; `deviceName` is a grouping label only (the UI says so). Cron runs in **UTC** in device-service: the "daily at hh:mm" preset converts Zurich time to UTC with the offset of the next run and shows when daylight saving moves it; the raw field rejects per-second expressions (seconds field must be one number 0–59, or a macro) before device-service sees them. The toggle re-reads the schedule (`GET /schedules/{id}`) and PUTs it with only `active` changed; schedules with a non-standard payload (`state: null`) or missing fields are not toggled |
 | Timeout | 5 s per request, `cache: 'no-store'` |
 | Logging | `[deviceadmin]` + endpoint name + HTTP status only — never tokens, request bodies or error bodies |
-| Known gaps | (1) device-service does not check the token audience yet (doemefu/homelab-auth-service#101, doemefu/homelab-device-service#81). When it starts to, furchert-ch's access token must carry the device-service audience first; until then every call would answer `401` and the page would ask to sign in again, which signing in cannot fix. (2) As for auth-service: a demoted admin keeps admin tokens until the refresh token expires (≤ 7 d) |
+| Known gaps | (1) The audience check is interim: auth-service sets `aud` to the client id, so device-service checks which client the token was issued to (`furchert-ch`), not a resource audience. Resource-scoped audiences are tracked in doemefu/homelab-auth-service#101 (and doemefu/homelab-device-service#81); when they land, furchert-ch's token must carry the device-service audience before device-service switches its check, or every call answers `401` and the page asks to sign in again, which signing in cannot fix. (2) As for auth-service: a demoted admin keeps admin tokens until the refresh token expires (≤ 7 d) |
 
 | Method | Path | Used for | Shape consumed |
 |--------|------|----------|----------------|
@@ -218,8 +220,8 @@ anyone else). `getServiceHealth()` runs five queries in parallel
 (`POST /api/v1/query`, 2.5 s) and availability and restarts as range queries
 (`POST /api/v1/query_range`, 5 s) — the first use of `query_range` here,
 via `queryRange()` in `src/lib/metrics/prometheus.ts`. Scope:
-`src/data/service-health.ts` — namespaces `apps` and `homeassistant`
-(`NSM` below = `namespace=~"apps|homeassistant"`), minus the exact-match
+`src/data/service-health.ts` — namespace `apps`
+(`NSM` below = `namespace=~"apps"`), minus the exact-match
 exclude list (`apps/mosquitto-exporter`), applied in TypeScript. The queries
 as built in `src/lib/metrics/services.ts` (`${NSM}` expanded, `POD_RE` =
 `^(.+?)(?:-[a-z0-9]{8,10}-[a-z0-9]{5}|-[0-9]+)$`, which maps a pod name to its

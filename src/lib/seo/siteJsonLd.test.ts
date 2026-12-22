@@ -81,7 +81,7 @@ describe('buildHomeJsonLd', () => {
       name: 'furchert.ch — Dominic Furchert',
       description: 'Ich baue Systeme.',
       inLanguage: 'de',
-      dateModified: '2026-11-03',
+      dateModified: '2026-11-03T00:00:00+01:00',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
     });
@@ -97,8 +97,8 @@ describe('buildHomeJsonLd', () => {
 
   it('uses a job title that the home page shows in both languages', () => {
     const jobTitle = String(byType(home, 'Person').jobTitle);
-    expect(de.hero.label).toContain(jobTitle);
-    expect(en.hero.label).toContain(jobTitle);
+    expect(de.hero.head.whoRole).toBe(jobTitle);
+    expect(en.hero.head.whoRole).toBe(jobTitle);
   });
 });
 
@@ -110,7 +110,7 @@ describe('buildProfilePageJsonLd', () => {
       url: 'https://furchert.ch/en/about',
       name: 'Software Engineer. Club President. Firefighter.',
       inLanguage: 'en',
-      dateModified: '2026-11-03',
+      dateModified: '2026-11-03T00:00:00+01:00',
       isPartOf: { '@id': WEBSITE_ID },
     });
     expect(page.mainEntity).toEqual(byType(home, 'Person'));

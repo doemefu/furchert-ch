@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { CALC } from '@/data/automation-calc';
 import { contactHref } from '@/data/contact-sources';
-import { HAIRLINE, bodyText, cardTitle, fieldLabel, footnoteStyle, textLink } from './sectionStyles';
+import { HAIRLINE, bodyText, cardTitle, fieldLabel, footnoteStyle } from './sectionStyles';
 import { trackAttr } from '@/data/track-ids';
 
 export function ExampleCalc({ locale }: { locale: Locale }) {
@@ -40,12 +40,12 @@ export function ExampleCalc({ locale }: { locale: Locale }) {
         </thead>
         <tbody>
           {c.rows.map((row) => (
-            <tr key={row.label} style={{ borderBottom: '1px solid rgba(162,167,176,.12)' }}>
+            <tr key={row.label} style={{ borderBottom: '1px solid var(--hairline)' }}>
               <th scope="row" style={{ ...cell, fontWeight: 400, textAlign: 'left' }}>
                 {row.label}
               </th>
               <td style={num}>{row.today}</td>
-              <td style={{ ...num, color: 'var(--blue-base)' }}>{row.byVoice}</td>
+              <td style={{ ...num, color: 'var(--accent-ink)' }}>{row.byVoice}</td>
             </tr>
           ))}
         </tbody>
@@ -60,7 +60,7 @@ export function ExampleCalc({ locale }: { locale: Locale }) {
       </div>
       <p style={{ ...footnoteStyle, marginTop: '1rem' }}>{c.note}</p>
       <div data-cta="example" style={{ marginTop: '.5rem' }}>
-        <Link href={contactHref('automation-example')} style={textLink} data-track={trackAttr('cta', 'automation-example')}>
+        <Link href={contactHref('automation-example')} className="text-link text-link-block" data-track={trackAttr('cta', 'automation-example')}>
           {c.cta}
         </Link>
       </div>

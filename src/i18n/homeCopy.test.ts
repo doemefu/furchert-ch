@@ -1,4 +1,4 @@
-// Home hero sheet and status line copy (#178).
+// Home hero sheet and areas copy (#178, redesign PR 10).
 import { describe, expect, it } from 'vitest';
 import { WOW_TILES } from '@/data/automation-wow';
 import de from './messages/de.json';
@@ -14,6 +14,18 @@ describe('home hero sheet copy', () => {
   it('labels the example as invented', () => {
     expect(home.de.sheetTag).toContain('erfunden');
     expect(home.en.sheetTag).toContain('invented');
+  });
+
+  it('has the row labels and the single price note in both locales, no CHF amount', () => {
+    for (const locale of ['de', 'en'] as const) {
+      const h = home[locale];
+      expect(h.sheetRowMail.length).toBeGreaterThan(0);
+      expect(h.sheetPosNo.length).toBeGreaterThan(0);
+      expect(h.sheetPrices).toContain('{note}');
+      expect(JSON.stringify([h.sheetRowMail, h.sheetPosNo, h.sheetPrices])).not.toMatch(MONEY);
+    }
+    expect(home.de.sheetPrices.replace('{note}', PRICE_CELL.de)).toBe('Preise: aus Ihrer Kalkulation');
+    expect(home.en.sheetPrices.replace('{note}', PRICE_CELL.en)).toBe('Prices: from your costing');
   });
 
   it('shows at least 2 rows, every price cell is the costing note, no CHF amount', () => {
@@ -35,21 +47,10 @@ describe('home hero sheet copy', () => {
   });
 });
 
-describe('home status line copy', () => {
-  it('has the same keys in DE and EN', () => {
-    expect(Object.keys(en.pages.home.status).sort()).toEqual(Object.keys(de.pages.home.status).sort());
-  });
-
-  it('keeps the same placeholders in DE and EN', () => {
-    const slots = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-    for (const [key, value] of Object.entries(de.pages.home.status)) {
-      expect(slots(en.pages.home.status[key as keyof typeof en.pages.home.status]), key).toEqual(slots(value));
-    }
-  });
-
+describe('home copy', () => {
   it('has no trailing periods and no em dash', () => {
     for (const h of [home.de, home.en]) {
-      for (const v of [h.sheetTag, h.sheetTitle, h.sheetAlt, ...Object.values(h.status)]) {
+      for (const v of [h.sheetTag, h.sheetTitle, h.sheetAlt]) {
         expect(v.endsWith('.'), v).toBe(false);
         expect(v).not.toContain('—');
       }
@@ -57,7 +58,35 @@ describe('home status line copy', () => {
   });
 
   it('has no ß in the German copy and no Oberland in English', () => {
-    expect(JSON.stringify([home.de.sheetTag, home.de.sheetTitle, home.de.sheetAlt, home.de.status])).not.toContain('ß');
+    expect(JSON.stringify([home.de.sheetTag, home.de.sheetTitle, home.de.sheetAlt])).not.toContain('ß');
     expect(JSON.stringify(home.en)).not.toContain('Oberland');
+  });
+});
+
+describe('home areas directory copy (redesign PR 10)', () => {
+  it('gives every area a destination label in DE and EN, no arrow, no trailing period', () => {
+    for (const m of [de, en]) {
+      for (const [key, v] of Object.entries(m.teasers)) {
+        expect(v.go.length, key).toBeGreaterThan(0);
+        expect(v.go).not.toMatch(/[→↗>]|\.$/);
+      }
+    }
+  });
+});
+
+describe('home hero form head copy (redesign PR 9)', () => {
+  it('has the same head keys in DE and EN, none empty', () => {
+    expect(Object.keys(en.hero.head).sort()).toEqual(Object.keys(de.hero.head).sort());
+    for (const m of [de, en]) {
+      for (const [key, value] of Object.entries(m.hero.head)) expect(value.length, key).toBeGreaterThan(0);
+    }
+  });
+
+  it('names the owner once in the hero content and has no eyebrow label', () => {
+    for (const m of [de, en]) {
+      const content = [m.hero.head.who, m.hero.head.whoRole, m.hero.head.what, m.hero.head.where, m.hero.head.reply, m.hero.title1, m.hero.title2, m.hero.sub, m.hero.cta1, m.hero.cta2];
+      expect(content.join(' ').match(/Furchert/g)).toHaveLength(1);
+      expect('label' in m.hero).toBe(false);
+    }
   });
 });

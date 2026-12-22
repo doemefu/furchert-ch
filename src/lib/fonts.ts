@@ -1,17 +1,13 @@
-import { DM_Sans, DM_Mono } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 
-// Mirrors the prototype's Google Fonts import:
-// DM Sans (opsz, weights 400/500) + DM Mono (400/500).
-export const dmSans = DM_Sans({
+// Archivo, variable (weight omitted = 100-900) with the width axis: body text
+// renders at 100%, display headings will use --stretch-display / --stretch-heading (see globals.css).
+// Self-hosted at build time; next/font adds a metric-matched "Archivo Fallback".
+export const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--sans',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
-});
-
-export const dmMono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--mono',
-  display: 'swap',
+  adjustFontFallback: true,
+  fallback: ['Helvetica Neue', 'Arial', 'system-ui', 'sans-serif'],
 });

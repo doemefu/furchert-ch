@@ -64,7 +64,7 @@ export type AuthAdminFailureKind =
   | 'forbidden' // 403: caller is not ADMIN at auth-service
   | 'not_found' // 404: unknown id, or endpoint not deployed yet
   | 'bad_request' // 400: validation / duplicate username or email
-  | 'conflict' // 409: device client id already exists
+  | 'conflict' // 409: device client id already exists, or a username that belongs to a client
   | 'unexpected'; // body does not match the documented shape
 
 export interface AuthAdminFailure {
@@ -72,7 +72,7 @@ export interface AuthAdminFailure {
   kind: AuthAdminFailureKind;
   /** auth-service's `error` message for 400/409 (shown to the admin, never logged). */
   message?: string;
-  /** auth-service's per-field validation messages for 400. */
+  /** auth-service's per-field messages for 400/409. */
   fieldErrors?: Record<string, string>;
 }
 

@@ -29,6 +29,7 @@ import {
   parseId,
   parseResetPassword,
   parseUpdateUser,
+  refusedFields,
   type ActionErrorCode,
   type ActionState,
 } from '@/lib/authadmin/forms';
@@ -67,6 +68,11 @@ async function isSelf(admin: Admin, id: number): Promise<{ ok: true; self: boole
 }
 
 function fromFailure(f: AuthAdminFailure): ActionState {
+  // A taken or reserved value: the body decides, not the status. A reserved
+  // username is a 409 since doemefu/homelab-auth-service#103 and was a 400 before,
+  // and the services roll out independently. Only 400 and 409 carry details.
+  const refused = refusedFields(f.fieldErrors);
+  if (refused) return fail('validation', { fieldErrors: refused });
   switch (f.kind) {
     case 'unauthorized':
       return fail('session');

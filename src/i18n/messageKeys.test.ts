@@ -10,6 +10,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ABOUT_NAV, BUSINESS_NAV } from '@/components/layout/nav-items';
 import { HEARD_VIA_IDS, heardViaMessageKey } from '@/data/contact-sources';
 import de from './messages/de.json';
 import en from './messages/en.json';
@@ -40,9 +41,10 @@ const FILES: Record<string, string> = {
   'src/app/[locale]/contact/page.tsx': '',
   'src/app/[locale]/page.tsx': '',
   'src/app/[locale]/HomeOfferSheet.tsx': 'pages.home',
-  'src/components/layout/HomeStatusLine.tsx': 'pages.home.status',
-  'src/components/layout/Header.tsx': '',
+  'src/components/layout/Header.tsx': 'nav',
+  'src/components/layout/MobileNav.tsx': 'nav',
   'src/components/layout/Footer.tsx': '',
+  'src/components/layout/FooterLocaleLink.tsx': 'nav',
   'src/components/ui/ContactEmail.tsx': 'contact',
   'src/components/analytics/ConsentBar.tsx': 'analytics.consent',
   'src/components/analytics/PrivacySettingsLink.tsx': '',
@@ -62,8 +64,10 @@ const templateValues = (template: string, src: string): string[] | undefined => 
     'privacyRight${n}': ['1', '2', '3'],
     'reliable${n}': ['1', '2', '3', '4'],
     'nav.${k}': arrayIn(src, 'NAV_KEYS'),
+    'desc.${key}': [...BUSINESS_NAV, ...ABOUT_NAV],
     'teasers.${key}.title': arrayIn(src, 'teaserKeys'),
     'teasers.${key}.text': arrayIn(src, 'teaserKeys'),
+    'teasers.${key}.go': arrayIn(src, 'teaserKeys'),
   };
   return values[template];
 };
@@ -104,6 +108,22 @@ describe('message keys', () => {
       }
     });
   }
+
+  it('share one new-tab hint (common.newTab) between the footer and the project pages', () => {
+    for (const locale of [de, en]) {
+      expect(locale.common.newTab).toBeTruthy();
+      expect(locale.pages.projects).not.toHaveProperty('newTab');
+    }
+    for (const file of [
+      'src/components/layout/Footer.tsx',
+      'src/app/[locale]/projects/page.tsx',
+      'src/app/[locale]/projects/[slug]/page.tsx',
+      'src/app/[locale]/projects/[slug]/HomelabSections.tsx',
+    ]) {
+      expect(read(file), file).toMatch(/common\.newTab|namespace: 'common'/);
+      expect(read(file), file).not.toContain('projects.newTab');
+    }
+  });
 
   it('are all used on /automation (no retired copy left behind)', () => {
     const used = new Set(

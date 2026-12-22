@@ -1,6 +1,6 @@
 // Bilingual content for /it. DE = prototype verbatim (pages.jsx PageIT),
 // EN = faithful translation. Per-record locale maps (worklog F-Q2);
-// icon/tags are locale-invariant.
+// tags are locale-invariant.
 import type { Locale } from '@/i18n/routing';
 
 export interface ExpCardI18n {
@@ -12,65 +12,61 @@ export interface ExpCardI18n {
 }
 
 export interface ItCard {
-  icon: string;
   tags: string[];
   i18n: Record<Locale, ExpCardI18n>;
 }
 
 export const IT_CARDS: ItCard[] = [
   {
-    icon: 'code',
     tags: ['Java', 'Spring Boot', 'REST', 'SQL', 'OpenAPI', 'BWL'],
     i18n: {
       de: {
         title: 'Studium: Software Systems',
         org: 'Universität Zürich',
-        since: 'BSc, Minor BWL',
+        since: 'Bachelor-Studium, Minor BWL',
         text: 'Full-Stack, Datenbanken, Software Engineering, Betriebswirtschaft. SoPra-Gruppenprojekt "Karaokee" (Spring Boot 4, REST API Design, OpenAPI).',
         learning: '"Die Kombination aus CS und BWL zwingt mich, Technologie immer vom Business-Nutzen her zu denken, nicht vom Tech-Stack."',
       },
       en: {
         title: 'Studies: Software Systems',
         org: 'University of Zurich',
-        since: 'BSc, Minor in Business Administration',
+        since: 'Bachelor programme, Minor in Business Administration',
         text: 'Full-stack, databases, software engineering, business administration. SoPra group project "Karaokee" (Spring Boot 4, REST API design, OpenAPI).',
         learning: '"Combining CS and business administration forces me to always think about technology from its business value, not from the tech stack."',
       },
     },
   },
   {
-    icon: 'server',
     tags: ['COBOL', 'JCL', 'DB2', 'Ansible', 'Mainframe'],
     i18n: {
       de: {
         title: 'Application Development',
         org: 'UBS',
         since: 'Applikationsentwickler EFZ',
-        text: 'COBOL-Batch-Systeme im Core Cash Accounting modernisiert. IBM Mainframe, JCL, DB2. Cloud-Infrastruktur mit Ansible automatisiert.',
+        text: 'COBOL-Batch-Systeme im Core Cash Accounting modernisiert und viel in COBOL programmiert. IBM Mainframe, JCL, DB2. Cloud-Infrastruktur mit Ansible automatisiert.',
         learning: '"Produktionssysteme einer Grossbank verzeihen keine Fehler. Hier habe ich gelernt, was \'business-critical\' wirklich bedeutet."',
       },
       en: {
         title: 'Application Development',
         org: 'UBS',
         since: 'Application Developer (EFZ)',
-        text: 'Modernised COBOL batch systems in Core Cash Accounting. IBM mainframe, JCL, DB2. Automated cloud infrastructure with Ansible.',
+        text: 'Modernised COBOL batch systems in Core Cash Accounting and did a lot of COBOL batch programming. IBM mainframe, JCL, DB2. Automated cloud infrastructure with Ansible.',
         learning: '"The production systems of a major bank forgive no mistakes. This is where I learned what \'business-critical\' really means."',
       },
     },
   },
   {
-    icon: 'globe',
     tags: ['ERP', 'SAP', 'IT Audit', 'ITGC', 'Compliance'],
     i18n: {
       de: {
-        title: 'IT Audit',
+        title: 'Praktikum IT-Audit',
         org: 'KPMG',
         since: 'Assurance Technology Group',
         text: 'IT-Audits von ERP-Systemen. Zugriffs- und Änderungsmanagement-Kontrollen geprüft. Schnittstelle zwischen IT und Finanzprozessen.',
         learning: '"IT-Systeme aus der Aussenperspektive zu prüfen hat mir gezeigt, wie Unternehmen wirklich mit Technologie arbeiten und wo sie scheitern."',
       },
       en: {
-        title: 'IT Audit',
+        title: 'IT Audit Intern',
         org: 'KPMG',
         since: 'Assurance Technology Group',
         text: 'IT audits of ERP systems. Reviewed access and change-management controls. The interface between IT and financial processes.',
@@ -79,7 +75,6 @@ export const IT_CARDS: ItCard[] = [
     },
   },
   {
-    icon: 'chip',
     tags: ['C / C++', 'Embedded', 'Sensoren', 'Formula Student'],
     i18n: {
       de: {

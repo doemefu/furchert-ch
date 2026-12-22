@@ -26,7 +26,7 @@ const fd = (o: Record<string, string>) => {
   for (const [k, v] of Object.entries(o)) f.set(k, v);
   return f;
 };
-const validUser = { username: 'alice', email: 'a@x.ch', password: 'x'.repeat(10), role: 'USER' };
+const validUser = { username: 'alice', email: 'a@x.ch', password: 'x'.repeat(15), role: 'USER' };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -134,6 +134,50 @@ describe('mutations', () => {
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 
+  // 409 since doemefu/homelab-auth-service#103, 400 before; same body. Both must work: the services roll out independently.
+  it.each(['conflict', 'bad_request'])('marks the username when it belongs to a client (%s)', async (kind) => {
+    const failure = { ok: false, kind, message: 'username not available', fieldErrors: { username: 'not available' } };
+    const expected = { status: 'error', code: 'validation', fieldErrors: { username: 'usernameReserved' } };
+    client.createUser.mockResolvedValue(failure);
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual(expected);
+    client.updateUser.mockResolvedValue(failure);
+    expect(
+      await actions.updateUserAction(IDLE, fd({ id: '5', username: 'device-service', email: 'a@x.ch', role: 'USER', status: 'ACTIVE' })),
+    ).toEqual(expected);
+  });
+
+  it.each([
+    ['username', 'usernameTaken'],
+    ['email', 'emailTaken'],
+  ])('names the reason when the %s is taken (#248)', async (field, key) => {
+    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: `${field} already in use`, fieldErrors: { [field]: 'already in use' } });
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({ status: 'error', code: 'validation', fieldErrors: { [field]: key } });
+  });
+
+  it.each([
+    ['already exists', 'clientIdTaken'],
+    ['not available', 'clientIdReserved'],
+  ])('marks the client id when it %s (#248)', async (detail, key) => {
+    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'x', fieldErrors: { clientId: detail } });
+    expect(await actions.createDeviceClientAction(IDLE, fd({ clientId: 'terra1', description: '' }))).toEqual({
+      status: 'error',
+      code: 'validation',
+      fieldErrors: { clientId: key },
+    });
+  });
+
+  it('keeps auth-service’s message when the details name no known reason', async () => {
+    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'client already exists' });
+    expect(await actions.createDeviceClientAction(IDLE, fd({ clientId: 'terra1', description: '' }))).toEqual({
+      status: 'error',
+      code: 'conflict',
+      message: 'client already exists',
+    });
+    const fieldErrors = { username: 'already in use', email: 'must be a well-formed email address' };
+    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: 'Validation failed', fieldErrors });
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({ status: 'error', code: 'validation', message: 'Validation failed', fieldErrors });
+  });
+
   it('returns the one-time device secret only from the create call', async () => {
     client.createDeviceClient.mockResolvedValue({
       ok: true,
@@ -157,8 +201,8 @@ describe('mutations', () => {
 
   it('does not revalidate after a password reset', async () => {
     client.resetPassword.mockResolvedValue({ ok: true, data: null });
-    expect(await actions.resetPasswordAction(IDLE, fd({ id: '2', newPassword: 'longenough' }))).toEqual({ status: 'ok' });
-    expect(client.resetPassword).toHaveBeenCalledWith('admin-token', 2, 'longenough');
+    expect(await actions.resetPasswordAction(IDLE, fd({ id: '2', newPassword: 'x'.repeat(15) }))).toEqual({ status: 'ok' });
+    expect(client.resetPassword).toHaveBeenCalledWith('admin-token', 2, 'x'.repeat(15));
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 });
