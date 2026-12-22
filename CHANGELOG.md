@@ -524,6 +524,12 @@ All notable changes per milestone. Newest first.
   (Dependabot alerts #117–#120), pinned via `pnpm.overrides` because both are
   transitive (`vitest`, `eslint`). Drop the entries once `vitest` and `eslint`
   resolve fixed versions on their own. Production dependencies are unchanged.
+- **The whole Content-Security-Policy is enforced** (#42): `default-src`, `script-src`,
+  `style-src`, `img-src`, `font-src` and `connect-src` move from Report-Only into the
+  enforced header, values unchanged; the Report-Only header is gone. `script-src` and
+  `style-src` keep `'unsafe-inline'`; nonces for `/dashboard` are a later step. `next dev`
+  adds `'unsafe-eval'` to `script-src`. CI checks the header of the built image. Browser
+  check and rollback: `DEPLOYMENT.md` § "Security headers".
 - **CI supply-chain hardening** (security review follow-up,
   doemefu/homelab-device-service#126): a new `ci.yml` job `pin-check` fails
   unless every `uses:` is a local action, a full commit SHA or a
