@@ -514,6 +514,12 @@ All notable changes per milestone. Newest first.
 
 ### Security
 
+- **HSTS covers subdomains** (#200): `Strict-Transport-Security` is now
+  `max-age=31536000; includeSubDomains` (still no `preload`), so a browser
+  that has visited the apex uses HTTPS for every `*.furchert.ch` name.
+  Deploy only after the owner's zone DNS-record check (`DEPLOYMENT.md`
+  "HSTS rollout"); the Cloudflare zone HSTS setting follows once this is
+  live. Rollback: the app header without `includeSubDomains`.
 - **Development dependencies: `vite` 8.3.4 → 8.3.7 and `cross-spawn` 7.0.6 → 7.1.1**
   (Dependabot alerts #117–#120), pinned via `pnpm.overrides` because both are
   transitive (`vitest`, `eslint`). Drop the entries once `vitest` and `eslint`
