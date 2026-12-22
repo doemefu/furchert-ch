@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore: ['k8s/**']
+  # Manual rebuild of the newest code; always builds an image, only on main (see build).
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -40,12 +42,43 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  # Docs-only pushes run the checks but build no image, so Flux does not restart the site (#245).
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.filter.outputs.skip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare with the last successful push run
+        id: filter
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An empty base (API error, no run yet) makes the script answer skip=false.
+          base="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch main \
+            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // ""')" || base=""
+          python3 .github/scripts/image_build_needed.py "$base" "$GITHUB_SHA" \
+            | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
   build:
     name: build (${{ matrix.platform }})
-    # Guard: images are pushed only from push events on refs/heads/main, even
-    # if another trigger is added to this workflow later.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: verify
+    # Guard: images are pushed only from push events and manual runs on
+    # refs/heads/main, even if another trigger is added to this workflow later.
+    # Only an explicit skip=true prevents the build; if `changes` fails, the
+    # image is built.
+    if: >-
+      !cancelled() && needs.verify.result == 'success' && needs.changes.outputs.skip != 'true'
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref == 'refs/heads/main'
+    needs: [verify, changes]
     strategy:
       fail-fast: false
       matrix:
@@ -123,8 +156,10 @@ jobs:
 
   merge:
     # Runs only when every matrix leg succeeded, so a tag is never published
-    # for a single-platform image. Same guard as the build job.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # for a single-platform image; the build job's guard applies here too.
+    # Without !cancelled() a failed `changes` job would skip this job, because
+    # the implicit success() looks at all ancestors.
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.build.result == 'success' }}
     needs: [verify, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
