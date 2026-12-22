@@ -514,6 +514,10 @@ All notable changes per milestone. Newest first.
 
 ### Security
 
+- **Development dependencies: `vite` 8.3.4 → 8.3.7 and `cross-spawn` 7.0.6 → 7.1.1**
+  (Dependabot alerts #117–#120), pinned via `pnpm.overrides` because both are
+  transitive (`vitest`, `eslint`). Drop the entries once `vitest` and `eslint`
+  resolve fixed versions on their own. Production dependencies are unchanged.
 - **CI supply-chain hardening** (security review follow-up,
   doemefu/homelab-device-service#126): a new `ci.yml` job `pin-check` fails
   unless every `uses:` is a local action, a full commit SHA or a
