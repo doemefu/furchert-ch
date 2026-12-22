@@ -40,6 +40,8 @@ minutes. The `pin-check` job fails if any `uses:` in
 `.github/scripts/check_action_pins.py` (YAML-parsed, with a `--self-test`
 step first); run the same locally with
 `python3 .github/scripts/check_action_pins.py .github/workflows/*.yml`.
+The `image-filter` job self-tests the filter that lets docs-only pushes to
+`main` skip the image build (`DEPLOYMENT.md` § "Deploy procedure", #245).
 
 Local OIDC (Auth.js v5): copy `.env.local.example` → `.env.local` (never
 committed) and set `AUTH_SECRET` (`openssl rand -base64 33`) and the plaintext

@@ -18,6 +18,9 @@ All notable changes per milestone. Newest first.
   instead of an effect that sets state; the `react-hooks/set-state-in-effect`
   exemption and the `key={locale}` remount are gone. Same output: Zurich time in
   the server HTML, the browser's zone after hydration.
+- **Docs-only pushes to `main` build no image** (#245), so Flux no longer restarts the
+  site for them; `gh workflow run build.yml --ref main` forces a build. `docs/` and
+  `LICENSE` are now excluded from the Docker build context.
 
 ### Fixed
 
