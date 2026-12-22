@@ -90,12 +90,12 @@ Cloudflare **Email Address Obfuscation** is on for this zone (#125): it rewrites
 
 **Invariant & prerequisites (#199).** The accepted window above is only safe because of one fleet-wide invariant: **an ID token is a valid bearer token nowhere in the fleet; its only sanctioned use is `id_token_hint` at `/connect/logout`.** An unexpired id_token is a JWT signed by auth-service's key and carries the `role` claim, so any resource server (RS) that validated bearers by signature and expiry alone would accept it like an access token. Each RS that trusts auth-service's JWKS enforces the invariant itself:
 - **auth-service** `/api/v1/**`: rejects tokens carrying an `azp` claim (ID tokens) with 401 (`IdTokenRejectingValidator`, doemefu/homelab-auth-service#117).
-- **device-service**: validates `iss` and rejects tokens carrying an `azp` claim with 401, on REST and on WebSocket CONNECT (doemefu/homelab-device-service#115; guard test `DeviceAuthorizationTest.idToken_isUnauthorized`). Audience and token-type checks remain open in doemefu/homelab-device-service#81.
-- **data-service**: admits only allowlisted service clients (`SCOPE_*` authority plus an allowlist of client `sub` values). An ID token carries no `scope` and a user `sub`, so it is refused with 403; once doemefu/homelab-data-service#77 is deployed, its JWT decoder rejects tokens carrying an `azp` claim with 401 before that check.
+- **device-service**: validates `iss` and rejects tokens carrying an `azp` claim with 401, on REST and on WebSocket CONNECT (doemefu/homelab-device-service#115; guard test `DeviceAuthorizationTest.idToken_isUnauthorized`). It also requires its own audience `https://device.furchert.ch` (doemefu/homelab-device-service#157), which no ID token carries.
+- **data-service**: its JWT decoder rejects tokens carrying an `azp` claim with 401 (doemefu/homelab-data-service#77) and requires its own audience `https://data.furchert.ch` (doemefu/homelab-data-service#92), which no ID token carries; access then needs the `SCOPE_*` authority and no role.
 - **mcp-hub**: accepts only `typ: at+jwt` tokens with its own audience and its own `client_id`; an ID token fails the type check with 401.
 - **club-mcp** (club assistant, deployed by the platform repo; source in the club assistant repo, `club_mcp/auth.py`): the same `typ`, audience and `client_id` gates as mcp-hub.
 
-A new or changed RS decoder must keep this invariant (and ship a test for it) before its API is exposed; if one ever cannot, this logout path is the reason to escalate. Audience binding of access tokens is tracked separately in doemefu/homelab-auth-service#101. With the invariant in place, a leaked id_token is only ever good as a logout hint. The long-term direction remains Back-Channel Logout (`sid`-based), which keeps tokens out of logout URLs entirely; revisit it once Spring Authorization Server ships it.
+A new or changed RS decoder must keep this invariant (and ship a test for it) before its API is exposed; if one ever cannot, this logout path is the reason to escalate. Which access token is valid at which service is defined in homelab `docs/054-access-token-audiences.md`. With the invariant in place, a leaked id_token is only ever good as a logout hint. The long-term direction remains Back-Channel Logout (`sid`-based), which keeps tokens out of logout URLs entirely; revisit it once Spring Authorization Server ships it.
 
 **Rejected alternative.** POST the hint to `/connect/logout` from an auto-submitting form. This keeps the token out of URLs and logs, but it still ships the token to the browser in the page body. It also needs an inline script and would require `form-action` to allow `auth.furchert.ch` once the CSP is enforced. Revisit it if the invariant above ever stops holding.
 
@@ -273,7 +273,7 @@ Spec `../docs/100-web-analytics.md` (canonical in `../infrastructure/docs/`), Ep
 - **Env:** `ANALYTICS_COLLECT_ENABLED` (plain, `"true"` in `k8s/deployment.yaml`). Forwarding reuses `DATA_SERVICE_URL`, `DATA_SERVICE_TOKEN_URL` and `OIDC_CLIENT_ID`/`OIDC_CLIENT_SECRET`; no new secret.
 - **Kill switch:** set `ANALYTICS_COLLECT_ENABLED` to `"false"` in `k8s/deployment.yaml` (a PR the owner merges; Flux applies it), or, with the owner's go, suspend the Flux kustomization and edit the Deployment. It stops `/api/v`, the goal and the enquiry count; `POST /api/v/forget` keeps working. Restart: `kubectl -n apps delete pod -l app=furchert-ch` (never `rollout restart`).
 - **Delivery is at-most-once:** the forward queue lives in memory (2 000 events). A pod restart or a data-service outage longer than 60 min loses queued events; on SIGTERM one last flush is started but may not finish. Accepted by the spec (§1.4).
-- **Logs:** at most one `[analytics] forward summary: …` line a minute with counts only (sent, accepted, duplicates, rejected, dropped400/401/403, failures, circuit). A `dropped403` count means the token lacks `analytics:write` or the client is not in data-service's `webanalytics.api.write-clients`.
+- **Logs:** at most one `[analytics] forward summary: …` line a minute with counts only (sent, accepted, duplicates, rejected, dropped400/401/403, failures, circuit). A `dropped403` count means the token lacks `analytics:write`. A token without data-service's audience is answered 401 and shows as `dropped401`; check that auth-service is not behind doemefu/homelab-auth-service#199.
 - **Rollback:** revert the PR, or use the kill switch.
 
 ## Search engines and AI crawlers (#134)
@@ -441,9 +441,12 @@ If any of the three is missing headers, see Troubleshooting below.
 - **`/dashboard/devices` says "sign in again" right after signing in** —
   device-service rejects the furchert-ch access token. Check
   `kubectl -n apps logs deploy/furchert-ch | grep '\[deviceadmin\]'` for
-  `HTTP 401`. Expected once device-service enforces an audience
-  (doemefu/homelab-auth-service#101, doemefu/homelab-device-service#81) before
-  furchert-ch's token carries it — `INTERFACES.md` §2 "device-service", Known gaps.
+  `HTTP 401`. device-service requires its own audience
+  (doemefu/homelab-device-service#157), which auth-service issues since
+  doemefu/homelab-auth-service#199. While device-service#157 and
+  doemefu/homelab-data-service#92 are live, auth-service must not go back behind
+  #199; doemefu/homelab-auth-service#203 can be reverted at any time (homelab
+  `docs/054-access-token-audiences.md` §4).
 - **`/dashboard/devices` "device-service unavailable"** — `DEVICE_SERVICE_URL`
   is wrong or device-service is down; check the
   `[deviceadmin] <endpoint>: unreachable|HTTP 5xx` log lines and
