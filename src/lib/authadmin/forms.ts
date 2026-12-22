@@ -36,6 +36,12 @@ const KNOWN_FIELDS = new Set([
   'description',
 ]);
 
+/**
+ * Value of `fieldErrors.username` when the name belongs to a registered client.
+ * `FieldError` shows its own text for it instead of the length rule.
+ */
+export const USERNAME_RESERVED = 'usernameReserved';
+
 /** True when `FieldError` shows an error for `field`. */
 export function hasFieldError(state: ActionState, field: string): boolean {
   return state.status === 'error' && !!state.fieldErrors?.[field] && KNOWN_FIELDS.has(field);

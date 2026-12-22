@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { USERNAME_RESERVED } from '@/lib/authadmin/forms';
 
 const auth = vi.fn();
 const getAdminAccessToken = vi.fn();
@@ -132,6 +133,34 @@ describe('mutations', () => {
     client.createUser.mockResolvedValue({ ok: false, kind: 'unavailable' });
     expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({ status: 'error', code: 'unavailable' });
     expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  // 409 since doemefu/homelab-auth-service#103, 400 before; same body. Both must work: the services roll out independently.
+  it.each(['conflict', 'bad_request'])('marks the username when it belongs to a client (%s)', async (kind) => {
+    const failure = { ok: false, kind, message: 'username not available', fieldErrors: { username: 'not available' } };
+    const expected = { status: 'error', code: 'validation', fieldErrors: { username: USERNAME_RESERVED } };
+    client.createUser.mockResolvedValue(failure);
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual(expected);
+    client.updateUser.mockResolvedValue(failure);
+    expect(
+      await actions.updateUserAction(IDLE, fd({ id: '5', username: 'device-service', email: 'a@x.ch', role: 'USER', status: 'ACTIVE' })),
+    ).toEqual(expected);
+  });
+
+  it('keeps the message of other conflicts and of other username errors', async () => {
+    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'client already exists', fieldErrors: { clientId: 'already exists' } });
+    expect(await actions.createDeviceClientAction(IDLE, fd({ clientId: 'terra1', description: '' }))).toEqual({
+      status: 'error',
+      code: 'conflict',
+      message: 'client already exists',
+    });
+    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: 'username already in use', fieldErrors: { username: 'already in use' } });
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({
+      status: 'error',
+      code: 'validation',
+      message: 'username already in use',
+      fieldErrors: { username: 'already in use' },
+    });
   });
 
   it('returns the one-time device secret only from the create call', async () => {

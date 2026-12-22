@@ -23,6 +23,7 @@ import {
   type AuthAdminFailure,
 } from '@/lib/authadmin/client';
 import {
+  USERNAME_RESERVED,
   parseClientIdField,
   parseCreateDeviceClient,
   parseCreateUser,
@@ -66,7 +67,14 @@ async function isSelf(admin: Admin, id: number): Promise<{ ok: true; self: boole
   return { ok: true, self: target.data.username === admin.subject };
 }
 
+// auth-service's `details` when a username belongs to a registered client: 409
+// since doemefu/homelab-auth-service#103, 400 before, with the same body. The
+// services roll out independently, so the body decides, not the status.
+const isUsernameReserved = (f: AuthAdminFailure) =>
+  (f.kind === 'conflict' || f.kind === 'bad_request') && f.fieldErrors?.username === 'not available';
+
 function fromFailure(f: AuthAdminFailure): ActionState {
+  if (isUsernameReserved(f)) return fail('validation', { fieldErrors: { username: USERNAME_RESERVED } });
   switch (f.kind) {
     case 'unauthorized':
       return fail('session');

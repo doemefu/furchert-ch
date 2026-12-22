@@ -1006,6 +1006,7 @@
         "unexpected": "Unerwartete Antwort vom auth-service.",
         "fields": {
           "username": "3–50 Zeichen.",
+          "usernameReserved": "Dieser Name ist für einen Client reserviert. Bitte einen anderen wählen.",
           "email": "Gültige E-Mail-Adresse angeben (max. 100).",
           "password": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
           "newPassword": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
