@@ -12,12 +12,11 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 // (`headers` runs in step 1, before Proxy in step 3), even to
 // proxy-issued redirects such as the bare `/` → `/de` locale redirect.
 //
-// Full rationale for each directive — why the CSP is split into an enforced
-// part and a Report-Only part, why `'unsafe-inline'` appears twice, the HSTS
-// rollout, and the CSP graduation gate — lives in `CHANGELOG.md` and
-// `DEPLOYMENT.md` § Security headers, not duplicated here, so there is one
-// place to update when any of it changes. `src/securityHeaders.test.ts`
-// pins the exact values.
+// Full rationale for each directive — why `'unsafe-inline'` appears twice, the
+// HSTS rollout, and the CSP browser check and rollback — lives in
+// `CHANGELOG.md` and `DEPLOYMENT.md` § Security headers, not duplicated here,
+// so there is one place to update when any of it changes.
+// `src/securityHeaders.test.ts` pins the exact values.
 //
 // `form-action` lists the IdP origin as a literal: SignOutButton POSTs to
 // /api/federated-logout, which redirects to the IdP's end-session endpoint,
@@ -26,6 +25,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 // at `next build` (baked into the routes manifest), so the runtime
 // `OIDC_ISSUER` cannot be used here.
 async function headers() {
+  // React uses `eval` for debugging information in development only (Next.js
+  // CSP guide); `next build` runs with NODE_ENV=production.
+  const devEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
   return [
     {
       source: '/:path*',
@@ -42,13 +44,8 @@ async function headers() {
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self' https://auth.furchert.ch",
-          ].join('; '),
-        },
-        {
-          key: 'Content-Security-Policy-Report-Only',
-          value: [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline'",
+            `script-src 'self' 'unsafe-inline'${devEval}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data:",
             "font-src 'self'",

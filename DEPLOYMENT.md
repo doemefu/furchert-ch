@@ -35,8 +35,7 @@ If a future Next upgrade or a new dependency logs `EROFS`/`EACCES`, add an `empt
 | `X-Frame-Options` | `DENY` |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
 | `Strict-Transport-Security` | `max-age=31536000` (1 year, apex only — see "HSTS rollout" below) |
-| `Content-Security-Policy` (enforced) | `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://auth.furchert.ch` |
-| `Content-Security-Policy-Report-Only` | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'` |
+| `Content-Security-Policy` | `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://auth.furchert.ch; default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'` |
 
 `poweredByHeader: false` removes `X-Powered-By: Next.js`. `src/securityHeaders.test.ts`
 pins these exact values; change the config, the test and this table together.
@@ -56,12 +55,20 @@ and replayed afterwards, so `form-action` never sees them.
 
 **HSTS rollout.** This domain never sent `Strict-Transport-Security` before #51 (neither app nor Cloudflare edge). It started at `max-age=86400` (1 day, 2026-09-04) and was raised to `max-age=31536000` (1 year) on 2026-11-03 after two months without HTTPS-access problems (#42). `includeSubDomains`/`preload` are deliberately omitted — several sibling homelab services share this apex (`auth`/`device`/`club`/`n8n`/`grafana.furchert.ch`, see the parent `CLAUDE.md`) and are separate repos this app has no mandate to declare HSTS-safe for, and this app cannot vouch that every name under the apex is HTTPS-only. Rollback: every STS header a returning browser receives replaces its stored `max-age`, so serving `max-age=0` (or a shorter value) shortens the policy for every visitor who comes back; only visitors who never return keep the old window. The Cloudflare edge must not add its own HSTS header (exactly one `strict-transport-security` line in the verify step below).
 
-**CSP graduation gate.** Since 2026-11-03 (#42) the directives that do not depend on inline scripts or styles (`frame-ancestors`, `object-src`, `base-uri`, `form-action`) are enforced. There is no `report-uri`/`report-to` collector yet, so a violation of the enforced part (e.g. a future cross-origin form target) only shows in the visiting browser's DevTools console — accepted until the collector decision below. `default-src`/`script-src`/`style-src`/`img-src`/`font-src`/`connect-src` stay Report-Only: enforcing them needs an owner decision on #42 (nonces vs. hashes vs. keeping `'unsafe-inline'`, plus a report collector). To graduate them:
-1. Open each main public route and a signed-in `/dashboard` load in a real browser.
-2. Check the DevTools console for `Content-Security-Policy-Report-Only` violation messages.
-3. If clean, move the Report-Only directives into the enforced `Content-Security-Policy` value in `next.config.mjs`, delete the `Content-Security-Policy-Report-Only` header, and update `src/securityHeaders.test.ts` and the table above.
+**CSP enforcement (#42).** Since 2026-12-22 the whole policy is enforced as one header; `frame-ancestors`, `object-src`, `base-uri` and `form-action` already were since 2026-11-03. Scripts, styles, images, fonts and connections are limited to the site's own origin (plus `data:` for images).
+- **`'unsafe-inline'` stays** in `script-src` and `style-src` (owner decision, 2026-12-22): Next.js puts inline scripts into every page and the components use inline `style` attributes. Nonces would force every page into dynamic rendering, so they are planned as a separate step for `/dashboard` only.
+- **`'unsafe-eval'` is added by `next dev` only**, because React uses `eval` there for debugging information (Next.js guide "Content Security Policy"). `headers()` is evaluated at `next build` with `NODE_ENV=production`; the CI job `image` checks the header of the built container.
+- **No Report-Only policy next to it.** There is no report collector, and a stricter one would log one console error per inline script on every page.
+- **What the pages load** (source and live HTML, JS and CSS checked 2026-12-22): Next.js chunks, self-hosted fonts, the site's own `/api/*` and Server Action requests, and one `data:` SVG background on the sign-in gate. No browser code opens a WebSocket or calls another `furchert.ch` service. Cloudflare injects no analytics beacon; its same-origin `/cdn-cgi/` scripts are covered by `'self'`. Turning on Cloudflare Web Analytics needs `*.cloudflareinsights.com` here first.
+- **One known message:** Auth.js's built-in `/api/auth/signin` page asks for a provider logo on `authjs.dev` that does not exist (404). The policy blocks that request; the sign-in button works without it.
 
-Checked 2026-09-05 (before this graduation, as a baseline sanity check): `curl -s https://furchert.ch/de | grep -i cloudflareinsights` found nothing — Cloudflare Web Analytics/Rocket Loader is not injecting a beacon on this zone today, so `script-src`/`connect-src` need no `*.cloudflareinsights.com` addition. Re-check this if that Cloudflare zone feature is ever turned on, since it would otherwise report (or, once enforcing, break) on every page load.
+*Browser check after a change to the policy.* There are no browser tests in CI, so use Chrome with the DevTools console open ("Preserve log" on) and look for `violates the following Content Security Policy directive`:
+1. Public pages in DE and EN with a hard reload, one client-side navigation, the live status on `/projects/homelab`, the consent bar and the contact form.
+2. Signed out: `/dashboard` (dotted background visible), then sign in through `auth.furchert.ch`.
+3. Signed in as ADMIN: overview, network, services, auth, devices, analytics; user names and e-mail addresses are readable.
+4. Sign out: the browser goes through `auth.furchert.ch` and lands on the home page.
+
+*Rollback.* The header is baked in at build time, so there is no runtime switch. Fastest, without a deployment: a Cloudflare Response Header Transform Rule for hostname `furchert.ch`, "Set static", header `Content-Security-Policy`, value `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://auth.furchert.ch` (the policy before this change). Then revert the PR, wait for the rollout and delete the rule.
 
 Cloudflare **Email Address Obfuscation** is on for this zone (#125): it rewrites addresses in the HTML and injects the same-origin `/cdn-cgi/scripts/…/email-decode.min.js`, which restores them. It never reached the RSC payload, which carried the plain address, so since #147 the public pages render the owner's contact address only in the browser (`ContactEmail`, `src/data/contact-email.ts`; without JavaScript a neutral "E-Mail" link to the contact page, which spells no address); `src/contactEmailGuard.test.ts` keeps the literal out of `src/` and `public/` and the helpers out of server components, and a CI step after `pnpm build` fails if the address appears in `.next/server` or `.next/static`. The dashboard still server-renders user addresses (admin user list, signed-in name); those leaf elements tolerate the rewrite during hydration (`suppressHydrationWarning`). If `script-src` moves to nonces or `'strict-dynamic'`, that injected script carries no nonce and would be blocked, leaving dashboard visitors with "[email protected]" — turn the obfuscation off first (it protects nothing there: the RSC payload carries those addresses in plain text).
 
@@ -404,8 +411,8 @@ delete it. A USER account sees "no access".
 
 ```bash
 curl -sI https://furchert.ch                  # bare `/` — proxy locale redirect; should carry the headers too
-curl -sI https://furchert.ch/de               # rendered page — all 7 headers from "Security headers" above
-curl -sI https://furchert.ch/api/health       # API route — all 7 headers (the case that justified next.config.js over proxy.ts)
+curl -sI https://furchert.ch/de               # rendered page — all 6 headers from "Security headers" above
+curl -sI https://furchert.ch/api/health       # API route — all 6 headers (the case that justified next.config.js over proxy.ts)
 curl -sI https://furchert.ch/de | grep -ci strict-transport-security   # 1 (2 = Cloudflare HSTS turned on too)
 curl -sI https://furchert.ch/de | grep -ci x-powered-by                # 0
 ```
