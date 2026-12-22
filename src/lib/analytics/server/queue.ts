@@ -198,7 +198,7 @@ export function createForwardQueue(deps: QueueDeps): ForwardQueue {
     if (parts.length === 0 && failures === 0 && !paused()) return;
     lastLog = now;
     // §5.10: a 403 means configuration, not data (N6).
-    const hint = stats.dropped403 > 0 ? ' hint=check-analytics-write-scope-and-webanalytics.api.write-clients' : '';
+    const hint = stats.dropped403 > 0 ? ' hint=check-analytics-write-scope' : '';
     const cap = paused() ? ` capped=${pausedScope} pausedFor=${Math.ceil((pausedUntil - now) / 1000)}` : '';
     deps.log(
       `[analytics] forward summary: ${parts.map(([k, v]) => `${k}=${v}`).join(' ')} queued=${queued.size} circuit=${now < circuitUntil ? 'open' : 'closed'}${cap}${hint}`.replace('  ', ' '),

@@ -128,7 +128,7 @@ describe('forward queue (§5.10)', () => {
     await q.flushAll();
     clock.t += 61_000;
     await q.flush();
-    expect(logs.join('\n')).toMatch(/dropped403=1 .*hint=check-analytics-write-scope-and-webanalytics\.api\.write-clients/);
+    expect(logs.join('\n')).toMatch(/dropped403=1 .*hint=check-analytics-write-scope$/m);
   });
 
   it('clamps drop counters at 1 000 000 and sends a drops-only batch at most once a minute (M4)', async () => {
