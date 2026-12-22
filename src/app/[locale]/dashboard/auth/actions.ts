@@ -23,13 +23,13 @@ import {
   type AuthAdminFailure,
 } from '@/lib/authadmin/client';
 import {
-  USERNAME_RESERVED,
   parseClientIdField,
   parseCreateDeviceClient,
   parseCreateUser,
   parseId,
   parseResetPassword,
   parseUpdateUser,
+  refusedFields,
   type ActionErrorCode,
   type ActionState,
 } from '@/lib/authadmin/forms';
@@ -67,14 +67,12 @@ async function isSelf(admin: Admin, id: number): Promise<{ ok: true; self: boole
   return { ok: true, self: target.data.username === admin.subject };
 }
 
-// auth-service's `details` when a username belongs to a registered client: 409
-// since doemefu/homelab-auth-service#103, 400 before, with the same body. The
-// services roll out independently, so the body decides, not the status.
-const isUsernameReserved = (f: AuthAdminFailure) =>
-  (f.kind === 'conflict' || f.kind === 'bad_request') && f.fieldErrors?.username === 'not available';
-
 function fromFailure(f: AuthAdminFailure): ActionState {
-  if (isUsernameReserved(f)) return fail('validation', { fieldErrors: { username: USERNAME_RESERVED } });
+  // A taken or reserved value: the body decides, not the status. A reserved
+  // username is a 409 since doemefu/homelab-auth-service#103 and was a 400 before,
+  // and the services roll out independently. Only 400 and 409 carry details.
+  const refused = refusedFields(f.fieldErrors);
+  if (refused) return fail('validation', { fieldErrors: refused });
   switch (f.kind) {
     case 'unauthorized':
       return fail('session');

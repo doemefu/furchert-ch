@@ -1006,14 +1006,18 @@
         "unexpected": "Unerwartete Antwort vom auth-service.",
         "fields": {
           "username": "3–50 Zeichen.",
+          "usernameTaken": "Dieser Benutzername ist vergeben. Bitte einen anderen wählen.",
           "usernameReserved": "Dieser Name ist für einen Client reserviert. Bitte einen anderen wählen.",
           "email": "Gültige E-Mail-Adresse angeben (max. 100).",
+          "emailTaken": "Diese E-Mail-Adresse gehört schon zu einem Konto.",
           "password": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
           "newPassword": "15–72 Zeichen, kein häufiges Passwort, darf Benutzername oder E-Mail nicht enthalten.",
           "role": "USER oder ADMIN wählen.",
           "status": "ACTIVE oder INACTIVE wählen.",
           "id": "Ungültige ID.",
           "clientId": "[a-z0-9-] verwenden, 3–32 Zeichen.",
+          "clientIdTaken": "Diese Client-ID gibt es schon. Bitte eine andere wählen.",
+          "clientIdReserved": "Diese Client-ID ist reserviert. Bitte eine andere wählen.",
           "description": "Max. 200 Zeichen."
         }
       }

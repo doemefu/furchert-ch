@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { USERNAME_RESERVED } from '@/lib/authadmin/forms';
 
 const auth = vi.fn();
 const getAdminAccessToken = vi.fn();
@@ -138,7 +137,7 @@ describe('mutations', () => {
   // 409 since doemefu/homelab-auth-service#103, 400 before; same body. Both must work: the services roll out independently.
   it.each(['conflict', 'bad_request'])('marks the username when it belongs to a client (%s)', async (kind) => {
     const failure = { ok: false, kind, message: 'username not available', fieldErrors: { username: 'not available' } };
-    const expected = { status: 'error', code: 'validation', fieldErrors: { username: USERNAME_RESERVED } };
+    const expected = { status: 'error', code: 'validation', fieldErrors: { username: 'usernameReserved' } };
     client.createUser.mockResolvedValue(failure);
     expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual(expected);
     client.updateUser.mockResolvedValue(failure);
@@ -147,20 +146,36 @@ describe('mutations', () => {
     ).toEqual(expected);
   });
 
-  it('keeps the message of other conflicts and of other username errors', async () => {
-    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'client already exists', fieldErrors: { clientId: 'already exists' } });
+  it.each([
+    ['username', 'usernameTaken'],
+    ['email', 'emailTaken'],
+  ])('names the reason when the %s is taken (#248)', async (field, key) => {
+    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: `${field} already in use`, fieldErrors: { [field]: 'already in use' } });
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({ status: 'error', code: 'validation', fieldErrors: { [field]: key } });
+  });
+
+  it.each([
+    ['already exists', 'clientIdTaken'],
+    ['not available', 'clientIdReserved'],
+  ])('marks the client id when it %s (#248)', async (detail, key) => {
+    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'x', fieldErrors: { clientId: detail } });
+    expect(await actions.createDeviceClientAction(IDLE, fd({ clientId: 'terra1', description: '' }))).toEqual({
+      status: 'error',
+      code: 'validation',
+      fieldErrors: { clientId: key },
+    });
+  });
+
+  it('keeps auth-service’s message when the details name no known reason', async () => {
+    client.createDeviceClient.mockResolvedValue({ ok: false, kind: 'conflict', message: 'client already exists' });
     expect(await actions.createDeviceClientAction(IDLE, fd({ clientId: 'terra1', description: '' }))).toEqual({
       status: 'error',
       code: 'conflict',
       message: 'client already exists',
     });
-    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: 'username already in use', fieldErrors: { username: 'already in use' } });
-    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({
-      status: 'error',
-      code: 'validation',
-      message: 'username already in use',
-      fieldErrors: { username: 'already in use' },
-    });
+    const fieldErrors = { username: 'already in use', email: 'must be a well-formed email address' };
+    client.createUser.mockResolvedValue({ ok: false, kind: 'bad_request', message: 'Validation failed', fieldErrors });
+    expect(await actions.createUserAction(IDLE, fd(validUser))).toEqual({ status: 'error', code: 'validation', message: 'Validation failed', fieldErrors });
   });
 
   it('returns the one-time device secret only from the create call', async () => {

@@ -4,17 +4,16 @@
 // auth-service's own message (e.g. "Username already taken: …").
 import { signIn } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
-import { USERNAME_RESERVED, hasFieldError, type ActionState } from '@/lib/authadmin/forms';
+import { fieldErrorKey, hasFieldError, type ActionState } from '@/lib/authadmin/forms';
 import { fieldAria, fieldErrorId } from '@/lib/a11y/drawer';
 import { btnSmall, errorTextStyle } from './ui';
 
 export function FieldError({ state, field }: { state: ActionState; field: string }) {
   const t = useTranslations('dashboard.authAdmin.errors.fields');
   if (state.status !== 'error' || !hasFieldError(state, field)) return null;
-  const reserved = field === 'username' && state.fieldErrors?.username === USERNAME_RESERVED;
   return (
     <p id={fieldErrorId(field)} style={errorTextStyle}>
-      {t(reserved ? USERNAME_RESERVED : field)}
+      {t(fieldErrorKey(field, state.fieldErrors?.[field]))}
     </p>
   );
 }

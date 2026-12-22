@@ -1006,14 +1006,18 @@
         "unexpected": "Unexpected response from auth-service.",
         "fields": {
           "username": "3–50 characters.",
+          "usernameTaken": "This username is taken. Choose another one.",
           "usernameReserved": "This name is reserved for a client. Choose another one.",
           "email": "Enter a valid email address (max 100).",
+          "emailTaken": "This email address already belongs to an account.",
           "password": "15–72 characters, not a common password, not containing the username or email.",
           "newPassword": "15–72 characters, not a common password, not containing the username or email.",
           "role": "Choose USER or ADMIN.",
           "status": "Choose ACTIVE or INACTIVE.",
           "id": "Invalid id.",
           "clientId": "Use [a-z0-9-], 3–32 characters.",
+          "clientIdTaken": "This client ID already exists. Choose another one.",
+          "clientIdReserved": "This client ID is reserved. Choose another one.",
           "description": "Max 200 characters."
         }
       }
