@@ -11,7 +11,6 @@ const ALLOWED = [
   'src/components/ui/StatusDot.tsx',
   'src/app/[locale]/dashboard/devices/SchedulesPanel.tsx', // toggle track only; status dots there use StatusDot
   'src/app/[locale]/dashboard/services/', // bucket bars and StripToggle
-  'src/app/[locale]/dashboard/network/NetworkShell.tsx', // LOGIN_COLORS
   'src/app/[locale]/dashboard/analytics/',
 ];
 

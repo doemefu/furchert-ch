@@ -2,7 +2,8 @@
 # Multi-stage build for the Next.js standalone output (next.config sets output: 'standalone').
 # Base image pinned to an exact patch and its multi-arch index digest (no 'latest', no range),
 # like the sibling repos. Canonical Docker Hub reference so Dependabot (docker ecosystem) can
-# bump tag + digest; when the node tag moves, bump `node-version` in ci.yml and build.yml too.
+# bump tag + digest; when the node tag moves, bump `node-version` in ci.yml, build.yml and
+# .nvmrc too.
 # CI does not pull it from Docker Hub directly: the BuildKit builder in build.yml / ci.yml uses
 # mirror.gcr.io as a registry mirror for docker.io (also for the `syntax` frontend image above)
 # and falls back to docker.io; the digest makes both serve identical bytes (#118).
