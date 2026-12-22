@@ -108,9 +108,11 @@ Consumed by `/[locale]/dashboard/auth` (ADMIN only). Contract:
 Error handling — nothing is ever fabricated: `401` → "sign in again";
 `403` → "ADMIN role required"; `404` on the user list → "not available yet"
 (auth-service without #115), on a mutation → "not found"; `400` shows
-auth-service's `error` message and per-field `details`; `409` (duplicate
-device client) → "already exists"; network/`5xx` → "auth-service
-unavailable"; a body that does not match the shapes above → "unexpected
+auth-service's `error` message and per-field `details`; a taken or reserved
+username, e-mail or client id (`400` or `409` with `details` of `already in
+use`, `already exists` or `not available`) → that field is marked and names the
+reason; any other `409` → "already exists";
+network/`5xx` → "auth-service unavailable"; a body that does not match the shapes above → "unexpected
 response". Sessions & tokens and the audit log have no auth-service API and
 render labelled "not available" placeholders. SSO/OIDC clients are defined in
 auth-service's `application.yaml` and are not manageable here.

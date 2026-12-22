@@ -120,6 +120,12 @@ describe('error mapping', () => {
     });
   });
 
+  it('passes on the field details of a 409', async () => {
+    fetchMock.mockResolvedValue(respond(409, { error: 'username not available', details: { username: 'not available' } }));
+    const r = await updateUser('t', 5, { username: 'device-service' });
+    expect(r).toEqual({ ok: false, kind: 'conflict', message: 'username not available', fieldErrors: { username: 'not available' } });
+  });
+
   it('surfaces the message of a 409', async () => {
     fetchMock.mockResolvedValue(respond(409, { error: 'Client already exists: terra1' }));
     const r = await createDeviceClient('t', { clientId: 'terra1' });

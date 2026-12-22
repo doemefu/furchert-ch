@@ -30,6 +30,11 @@ All notable changes per milestone. Newest first.
   because auth-service's Swagger UI, OpenAPI documents and admin API are not served
   on the public host since doemefu/homelab#306. They stay reachable through a
   port-forward to `svc/auth-service`.
+- **Taken and reserved names on `/dashboard/auth`** (#248): a username, e-mail or
+  client id that auth-service refuses because it is taken or reserved now marks its
+  field and names the reason, instead of showing the format rule. For a username
+  that belongs to a client, both `409` (doemefu/homelab-auth-service#103) and the
+  older `400` work.
 
 ### Changed
 
