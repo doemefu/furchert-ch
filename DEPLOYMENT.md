@@ -68,9 +68,9 @@ and replayed afterwards, so `form-action` never sees them.
 - **One known message:** Auth.js's built-in `/api/auth/signin` page asks for a provider logo on `authjs.dev` that does not exist (404). The policy blocks that request; the sign-in button works without it.
 
 *Browser check after a change to the policy.* There are no browser tests in CI, so use Chrome with the DevTools console open ("Preserve log" on) and look for `violates the following Content Security Policy directive`:
-1. Public pages in DE and EN with a hard reload, one client-side navigation, the live status on `/projects/homelab`, the consent bar and the contact form.
+1. Public pages in DE and EN with a hard reload, one client-side navigation, the live status on `/projects/homelab`, the contact form, a page that does not exist (styled 404), and the consent bar: after Allow, a request to `/api/v` goes out at once.
 2. Signed out: `/dashboard` (dotted background visible), then sign in through `auth.furchert.ch`.
-3. Signed in as ADMIN: overview, network, services, auth, devices, analytics; user names and e-mail addresses are readable.
+3. Signed in as ADMIN: overview, network, services, auth, devices, analytics, and one edit dialog (user or schedule; close it without saving); user names and e-mail addresses are readable.
 4. Sign out: the browser goes through `auth.furchert.ch` and lands on the home page.
 
 *Rollback.* The header is baked in at build time, so there is no runtime switch. Fastest, without a deployment: a Cloudflare Response Header Transform Rule for hostname `furchert.ch`, "Set static", header `Content-Security-Policy`, value `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://auth.furchert.ch` (the policy before this change). Then revert the PR, wait for the rollout and delete the rule.

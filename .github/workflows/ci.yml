@@ -135,6 +135,9 @@ jobs:
           headers="$(curl -fsSI --max-time 5 http://127.0.0.1:3000/de)"
           csp="$(grep -i '^content-security-policy:' <<<"$headers")"
           echo "$csp"
+          # Exactly one policy line.
+          [ "$(wc -l <<<"$csp")" -eq 1 ]
+          grep -qF "default-src 'self';" <<<"$csp"
           grep -qF "script-src 'self' 'unsafe-inline';" <<<"$csp"
           if grep -qi -e unsafe-eval -e '^content-security-policy-report-only:' <<<"$headers"; then
             echo "::error::development or Report-Only policy in the production image"
