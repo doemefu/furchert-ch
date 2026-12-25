@@ -52,8 +52,9 @@
   forward, which is a documented limitation, not fixed here: the resulting
   stale-but-present `id_token_hint` is still sent to the IdP at logout and is
   handled by auth-service's own graceful degradation (ends the IdP session,
-  redirects to `/login?logout` instead of erroring — see that doc's "Important
-  Notes" #7).
+  redirects to `/login?logout` instead of erroring, unless another user is
+  signed in at the IdP, which answers with a `400` page — see that doc's
+  "Important Notes" #7).
 - Sign-out is a server route (`/api/federated-logout`) that ends the IdP session
   with `id_token_hint` and clears the local session cookie. If the session's
   JWT carries no `id_token` at all (`id_token_hint` is unconditionally required
